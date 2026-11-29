@@ -1,6 +1,7 @@
 package com.gemelosgravedad.modelo.juego;
 
 import com.gemelosgravedad.modelo.datos.Plataforma;
+
 import java.util.List;
 
 /**

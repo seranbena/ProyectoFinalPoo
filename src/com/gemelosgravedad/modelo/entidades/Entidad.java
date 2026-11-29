@@ -2,9 +2,8 @@ package com.gemelosgravedad.modelo.entidades;
 
 import com.gemelosgravedad.modelo.interfaces.Actualizable;
 import com.gemelosgravedad.modelo.interfaces.Dibujable;
-import java.awt.Graphics2D;
-import java.awt.Image;
-import java.awt.Polygon;
+
+import java.awt.*;
 
 /**
  * Clase base de todo lo que se mueve o se dibuja durante una partida.
@@ -20,7 +19,9 @@ import java.awt.Polygon;
 public abstract sealed class Entidad implements Actualizable, Dibujable
         permits Jugador, EntidadDesplazable {
 
-    /** Fotogramas que se mantiene visible cada cuadro de una animacion. */
+    /**
+     * Fotogramas que se mantiene visible cada cuadro de una animacion.
+     */
     private static final int FOTOGRAMAS_POR_CUADRO = 8;
 
     private int x;
@@ -45,10 +46,10 @@ public abstract sealed class Entidad implements Actualizable, Dibujable
     /**
      * Crea una entidad con posicion y tamano iniciales.
      *
-     * @param x coordenada horizontal del borde izquierdo
-     * @param y coordenada vertical del borde superior
+     * @param x     coordenada horizontal del borde izquierdo
+     * @param y     coordenada vertical del borde superior
      * @param ancho ancho del rectangulo de colision
-     * @param alto alto del rectangulo de colision
+     * @param alto  alto del rectangulo de colision
      */
     public Entidad(int x, int y, int ancho, int alto) {
         this.x = x;
@@ -90,7 +91,7 @@ public abstract sealed class Entidad implements Actualizable, Dibujable
     /**
      * Dibuja el cuadro actual de la animacion principal.
      *
-     * @param g contexto grafico
+     * @param g       contexto grafico
      * @param voltear {@code true} para dibujar el sprite invertido verticalmente
      * @return {@code false} si no hay sprite disponible para dibujar
      */
@@ -101,7 +102,7 @@ public abstract sealed class Entidad implements Actualizable, Dibujable
     /**
      * Dibuja un cuadro de la animacion indicada.
      *
-     * @param g contexto grafico
+     * @param g       contexto grafico
      * @param cuadros cuadros de animacion; puede ser {@code null}
      * @param voltear {@code true} para invertir el sprite verticalmente
      * @return {@code false} si no hay una imagen valida que dibujar
@@ -127,7 +128,7 @@ public abstract sealed class Entidad implements Actualizable, Dibujable
      * Construye un rombo centrado en la entidad. Se usa para dibujar cristales
      * y orbes sin repetir la lista de vertices en cada subclase.
      *
-     * @param margen separacion interior respecto a los bordes del rectangulo
+     * @param margen          separacion interior respecto a los bordes del rectangulo
      * @param desplazamientoX desplazamiento horizontal del rombo
      * @param desplazamientoY desplazamiento vertical del rombo
      * @return poligono de cuatro vertices con forma de rombo

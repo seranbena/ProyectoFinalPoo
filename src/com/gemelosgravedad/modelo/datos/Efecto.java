@@ -15,16 +15,24 @@ import com.gemelosgravedad.recursos.GestorSonidos;
  */
 public enum Efecto {
 
-    /** Se recogio un cristal. */
+    /**
+     * Se recogio un cristal.
+     */
     CRISTAL(GestorSonidos.CRISTAL),
 
-    /** Se recogio un power-up o un orbe de cambio. */
+    /**
+     * Se recogio un power-up o un orbe de cambio.
+     */
     POWER_UP(GestorSonidos.POWER_UP),
 
-    /** El jugador recibio un golpe o destruyo un enemigo. */
+    /**
+     * El jugador recibio un golpe o destruyo un enemigo.
+     */
     GOLPE(GestorSonidos.GOLPE),
 
-    /** La partida termino. */
+    /**
+     * La partida termino.
+     */
     GAME_OVER(GestorSonidos.GAME_OVER);
 
     private final String claveSonido;

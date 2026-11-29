@@ -1,15 +1,12 @@
 package com.gemelosgravedad.recursos;
 
-import java.awt.AlphaComposite;
-import java.awt.Color;
-import java.awt.Graphics2D;
-import java.awt.Image;
+import javax.imageio.ImageIO;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.net.URL;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.imageio.ImageIO;
 
 /**
  * Carga las imagenes de {@code resources}.
@@ -50,7 +47,7 @@ public final class GestorRecursos {
      * Carga una animacion formada por {@code prefijo_1.png}, {@code prefijo_2.png}
      * y asi sucesivamente.
      *
-     * @param prefijo ruta base de la animacion
+     * @param prefijo  ruta base de la animacion
      * @param cantidad numero de cuadros que se quieren cargar
      * @return arreglo con los cuadros; las posiciones no disponibles quedan nulas
      */
@@ -66,8 +63,8 @@ public final class GestorRecursos {
      * Copia los sprites pintandolos de otro color sin perder la transparencia.
      *
      * @param originales sprites de origen; puede ser {@code null}
-     * @param color color que se aplica sobre la silueta
-     * @param alfa opacidad del tinte entre cero y uno
+     * @param color      color que se aplica sobre la silueta
+     * @param alfa       opacidad del tinte entre cero y uno
      * @return nuevos sprites tintados o {@code null} si el origen es nulo
      */
     public static Image[] tintarCuadros(Image[] originales, Color color, float alfa) {

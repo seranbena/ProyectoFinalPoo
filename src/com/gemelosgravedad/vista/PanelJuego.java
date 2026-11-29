@@ -1,27 +1,20 @@
 package com.gemelosgravedad.vista;
 
 import com.gemelosgravedad.modelo.entidades.Entidad;
-import com.gemelosgravedad.modelo.juego.EstadoJuego;
 import com.gemelosgravedad.modelo.entidades.Jugador;
-import com.gemelosgravedad.vista.componente.EstiloBrutal;
+import com.gemelosgravedad.modelo.juego.EstadoJuego;
+import com.gemelosgravedad.vista.componente.EstiloVisual;
 import com.gemelosgravedad.vista.dibujo.DibujoCuerda;
 import com.gemelosgravedad.vista.dibujo.DibujoFondo;
 import com.gemelosgravedad.vista.dibujo.DibujoHud;
 import com.gemelosgravedad.vista.dibujo.DibujoPlataformas;
-import java.awt.BasicStroke;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.FontMetrics;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.Polygon;
-import java.awt.RenderingHints;
+
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.Serial;
 import java.util.List;
-import javax.swing.JPanel;
-import javax.swing.SwingUtilities;
 
 /**
  * Panel donde se dibuja la partida.
@@ -44,14 +37,18 @@ public final class PanelJuego extends JPanel {
     private static final int ANCHO_PAUSA = 560;
     private static final int ALTO_PAUSA = 310;
     private static final BasicStroke TRAZO_BORDE = new BasicStroke(2f);
-    private static final BasicStroke TRAZO_PAUSA = new BasicStroke(8f);
+    private static final BasicStroke TRAZO_PAUSA = new BasicStroke(1f);
 
     private transient EstadoJuego estado;
 
-    /** Indica si la partida esta pausada. */
+    /**
+     * Indica si la partida esta pausada.
+     */
     private boolean pausado;
 
-    /** Controla la visibilidad de los gemelos durante la invulnerabilidad. */
+    /**
+     * Controla la visibilidad de los gemelos durante la invulnerabilidad.
+     */
     private boolean parpadeoVisible = true;
 
     /**
@@ -59,7 +56,7 @@ public final class PanelJuego extends JPanel {
      */
     public PanelJuego() {
         setPreferredSize(new Dimension(EstadoJuego.ANCHO, EstadoJuego.ALTO));
-        setBackground(EstiloBrutal.CARBON);
+        setBackground(EstiloVisual.CARBON);
         setFocusable(true);
         addMouseListener(new MouseAdapter() {
             /**
@@ -167,18 +164,17 @@ public final class PanelJuego extends JPanel {
     /**
      * Dibuja la leyenda inferior con los controles y el aviso de rescate.
      *
-     * @param g contexto grafico
+     * @param g    contexto grafico
      * @param tick contador de pasos
      */
     private void dibujarPie(Graphics2D g, int tick) {
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,
                 RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-        g.setFont(EstiloBrutal.mono(11));
+        g.setFont(EstiloVisual.mono(11));
 
-        String izquierda = "P: PAUSA   //   ESC: MENÚ";
-        EstiloBrutal.textoDuro(g, izquierda, MARGEN_PIE,
-                EstadoJuego.ALTO - ALTO_PIE, EstiloBrutal.PAPEL,
-                EstiloBrutal.NEGRO, 2);
+        String izquierda = "P: Pausa   ·   ESC: Menú";
+        g.setColor(EstiloVisual.PAPEL);
+        g.drawString(izquierda, MARGEN_PIE, EstadoJuego.ALTO - ALTO_PIE);
 
         boolean rescate = estado.getJugadorColgado() != null;
         String derecha;
@@ -187,28 +183,28 @@ public final class PanelJuego extends JPanel {
             if (estado.isDosJugadores()) {
                 String tecla = colgado == estado.getJugadorAzul()
                         ? "P2: ↑" : "P1: W";
-                derecha = "¡SOGA TENSA!  " + tecla + " = RESCATE";
+                derecha = "¡Soga tensa!  " + tecla + " = Rescate";
             } else {
-                derecha = "¡SOGA TENSA!  ESPACIO = SALTO CONJUNTO";
+                derecha = "¡Soga tensa!  Espacio = Salto conjunto";
             }
         } else if (estado.isDosJugadores()) {
-            derecha = "P1: A/D + W   //   P2: ←/→ + ↑";
+            derecha = "P1: A/D + W   ·   P2: ←/→ + ↑";
         } else {
-            derecha = "SALTA ENTRE PLATAFORMAS · EVITA EL VACÍO";
+            derecha = "Salta entre plataformas · Evita el vacío";
         }
         Color color = rescate
-                ? ((tick / 12) % 2 == 0 ? EstiloBrutal.ROJO : EstiloBrutal.AMARILLO)
-                : EstiloBrutal.GRIS_CLARO;
+                ? ((tick / 12) % 2 == 0 ? EstiloVisual.ROJO : EstiloVisual.AMARILLO)
+                : EstiloVisual.GRIS_CLARO;
         int x = EstadoJuego.ANCHO - MARGEN_PIE
                 - g.getFontMetrics().stringWidth(derecha);
-        EstiloBrutal.textoDuro(g, derecha, x, EstadoJuego.ALTO - ALTO_PIE,
-                color, EstiloBrutal.NEGRO, 2);
+        g.setColor(color);
+        g.drawString(derecha, x, EstadoJuego.ALTO - ALTO_PIE);
     }
 
     /**
      * Dibuja la etiqueta que explica como rescatar al gemelo colgado.
      *
-     * @param g contexto grafico
+     * @param g    contexto grafico
      * @param tick contador de pasos
      */
     private void dibujarRescate(Graphics2D g, int tick) {
@@ -225,7 +221,7 @@ public final class PanelJuego extends JPanel {
         } else {
             texto = "SALTO CONJUNTO: ESPACIO";
         }
-        g.setFont(EstiloBrutal.mono(10));
+        g.setFont(EstiloVisual.mono(10));
         int ancho = g.getFontMetrics().stringWidth(texto) + 18;
         int x = Math.max(14, Math.min(cx - ancho / 2,
                 EstadoJuego.ANCHO - ancho - 14));
@@ -234,14 +230,15 @@ public final class PanelJuego extends JPanel {
                 : colgado.getY() + colgado.getAlto() + 16;
         y = Math.max(70, Math.min(y, EstadoJuego.ALTO - 66));
 
-        g.setColor(EstiloBrutal.NEGRO);
+        g.setColor(EstiloVisual.CARBON_CLARO);
         g.fillRect(x + 4, y + 4, ancho, 22);
         g.setColor((tick / 12) % 2 == 0
-                ? EstiloBrutal.AMARILLO : EstiloBrutal.ROJO);
+                ? EstiloVisual.BLANCO : EstiloVisual.GRIS_CLARO);
         g.fillRect(x, y, ancho, 22);
-        g.setColor(EstiloBrutal.NEGRO);
+        g.setColor(EstiloVisual.GRIS);
         g.setStroke(TRAZO_BORDE);
         g.drawRect(x, y, ancho, 22);
+        g.setColor(EstiloVisual.NEGRO);
         g.drawString(texto, x + 9, y + 15);
 
         int fy = colgadoAbajo ? y + 22 : y - 9;
@@ -249,9 +246,9 @@ public final class PanelJuego extends JPanel {
         flecha.addPoint(cx - 9, fy);
         flecha.addPoint(cx + 9, fy);
         flecha.addPoint(cx, fy + (colgadoAbajo ? 9 : -9));
-        g.setColor(EstiloBrutal.ROJO);
+        g.setColor(EstiloVisual.ROJO);
         g.fillPolygon(flecha);
-        g.setColor(EstiloBrutal.NEGRO);
+        g.setColor(EstiloVisual.NEGRO);
         g.setStroke(TRAZO_BORDE);
         g.drawPolygon(flecha);
     }
@@ -264,82 +261,69 @@ public final class PanelJuego extends JPanel {
     private void dibujarPausa(Graphics2D g) {
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,
                 RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                RenderingHints.VALUE_ANTIALIAS_ON);
+
         g.setColor(VELO_PAUSA);
         g.fillRect(0, 0, EstadoJuego.ANCHO, EstadoJuego.ALTO);
 
         int x = (EstadoJuego.ANCHO - ANCHO_PAUSA) / 2;
         int y = (EstadoJuego.ALTO - ALTO_PAUSA) / 2;
 
-        g.setColor(EstiloBrutal.NEGRO);
-        g.fillRect(x + 12, y + 12, ANCHO_PAUSA, ALTO_PAUSA);
-        g.setColor(EstiloBrutal.PAPEL);
-        g.fillRect(x, y, ANCHO_PAUSA, ALTO_PAUSA);
+        EstiloVisual.panel(g, x, y, ANCHO_PAUSA, ALTO_PAUSA, EstiloVisual.PAPEL);
 
-        g.setColor(EstiloBrutal.NEGRO);
+        g.setColor(EstiloVisual.CARBON_CLARO);
+        g.fillRoundRect(x, y, ANCHO_PAUSA, 68, 18, 18);
+        g.fillRect(x, y + 32, ANCHO_PAUSA, 36);
+
+        g.setFont(EstiloVisual.titulo(42));
+        g.setColor(EstiloVisual.BLANCO);
+        g.drawString("PAUSA", x + 36, y + 56);
+
+        g.setColor(EstiloVisual.BORDE);
         g.setStroke(TRAZO_PAUSA);
-        g.drawRect(x + 4, y + 4, ANCHO_PAUSA - 8, ALTO_PAUSA - 8);
+        g.drawLine(x + 36, y + 72, x + ANCHO_PAUSA - 36, y + 72);
 
-        g.setColor(EstiloBrutal.ROJO);
-        g.fillRect(x + 9, y + 9, 14, ALTO_PAUSA - 18);
+        g.setFont(EstiloVisual.cuerpo(13));
+        g.setColor(EstiloVisual.GRIS);
+        g.drawString("Partida congelada", x + 36, y + 98);
 
-        g.setColor(EstiloBrutal.NEGRO);
-        g.fillRect(x + 23, y + 9, ANCHO_PAUSA - 32, 80);
+        g.setFont(EstiloVisual.titulo(20));
+        g.setColor(EstiloVisual.NEGRO);
+        g.drawString("P  ·  Continuar", x + 36, y + 148);
 
-        g.setFont(EstiloBrutal.titulo(54));
-        g.setColor(EstiloBrutal.AMARILLO);
-        g.drawString("PAUSA", x + 46, y + 70);
+        g.setFont(EstiloVisual.cuerpo(14));
+        g.setColor(EstiloVisual.NEGRO);
+        g.drawString("ESC  ·  Volver al menú", x + 36, y + 182);
 
-        for (int i = 0; i < 3; i++) {
-            g.setColor(i == 1 ? EstiloBrutal.CIAN : EstiloBrutal.AMARILLO);
-            g.fillRect(x + ANCHO_PAUSA - 104 + i * 26, y + 34, 16, 16);
-        }
-
-        EstiloBrutal.franjas(g, x + 23, y + 89, ANCHO_PAUSA - 32, 9,
-                EstiloBrutal.AMARILLO);
-
-        g.setFont(EstiloBrutal.mono(11));
-        g.setColor(EstiloBrutal.GRIS);
-        g.drawString("SISTEMA EN ESPERA // GD—02", x + 46, y + 128);
-
-        g.setFont(EstiloBrutal.titulo(24));
-        g.setColor(EstiloBrutal.NEGRO);
-        g.drawString("P  //  CONTINUAR", x + 46, y + 178);
-
-        g.setFont(EstiloBrutal.mono(14));
-        g.setColor(EstiloBrutal.NEGRO);
-        g.drawString("ESC  //  VOLVER AL MENÚ", x + 46, y + 216);
-
-        g.setFont(EstiloBrutal.mono(12));
-        g.setColor(EstiloBrutal.NEGRO);
+        g.setFont(EstiloVisual.cuerpo(12));
+        g.setColor(EstiloVisual.GRIS);
         String controles = estado.isDosJugadores()
-                ? "P1: A/D/W   //   P2: ←/→/↑"
-                : "←/→ MOVER   //   ESPACIO SALTAR";
-        g.drawString(controles, x + 46, y + 250);
+                ? "P1: A/D/W   ·   P2: ←/→/↑"
+                : "←/→ Mover   ·   Espacio Saltar";
+        g.drawString(controles, x + 36, y + 220);
 
-        g.setFont(EstiloBrutal.monoNormal(11));
-        g.setColor(EstiloBrutal.GRIS);
-        g.drawString("LA PARTIDA ESTÁ CONGELADA.", x + 46, y + 276);
-
-        EstiloBrutal.franjas(g, x, y + ALTO_PAUSA - 10, ANCHO_PAUSA, 10,
-                EstiloBrutal.AZUL);
+        g.setFont(EstiloVisual.cuerpo(11));
+        g.setColor(EstiloVisual.GRIS_CLARO);
+        g.drawString("La partida está congelada.", x + 36, y + 260);
     }
 
     /**
      * Dibuja un mensaje central mientras no hay partida.
      *
-     * @param g contexto grafico
+     * @param g     contexto grafico
      * @param texto texto del mensaje
      */
     private void dibujarMensaje(Graphics2D g, String texto) {
-        g.setFont(EstiloBrutal.titulo(22));
+        g.setFont(EstiloVisual.titulo(22));
         FontMetrics medidas = g.getFontMetrics();
         int ancho = medidas.stringWidth(texto) + 64;
         int alto = 72;
         int x = (EstadoJuego.ANCHO - ancho) / 2;
         int y = (EstadoJuego.ALTO - alto) / 2;
 
-        EstiloBrutal.panel(g, x, y, ancho, alto, EstiloBrutal.PAPEL, 10);
-        g.setColor(EstiloBrutal.NEGRO);
+        EstiloVisual.panel(g, x, y, ancho, alto, EstiloVisual.PAPEL);
+        g.setColor(EstiloVisual.NEGRO);
         g.drawString(texto, x + 32, y + 45);
     }
 }

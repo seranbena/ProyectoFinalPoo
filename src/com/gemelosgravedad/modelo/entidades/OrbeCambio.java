@@ -2,8 +2,8 @@ package com.gemelosgravedad.modelo.entidades;
 
 import com.gemelosgravedad.modelo.juego.GestorColisiones;
 import com.gemelosgravedad.recursos.GestorRecursos;
-import java.awt.Color;
-import java.awt.Graphics2D;
+
+import java.awt.*;
 
 /**
  * Orbe de cambio: al recogerlo, los dos gemelos intercambian posicion y
@@ -17,7 +17,9 @@ import java.awt.Graphics2D;
  */
 public final class OrbeCambio extends ObjetoFlotante {
 
-    /** Puntos que otorga recoger el orbe. */
+    /**
+     * Puntos que otorga recoger el orbe.
+     */
     public static final int VALOR = 10;
 
     private static final Color MORADO = new Color(132, 74, 220);
@@ -30,8 +32,8 @@ public final class OrbeCambio extends ObjetoFlotante {
     /**
      * Crea un orbe de cambio.
      *
-     * @param x coordenada horizontal inicial
-     * @param y coordenada vertical central de la oscilacion
+     * @param x         coordenada horizontal inicial
+     * @param y         coordenada vertical central de la oscilacion
      * @param velocidad velocidad de avance horizontal
      */
     public OrbeCambio(int x, int y, double velocidad) {

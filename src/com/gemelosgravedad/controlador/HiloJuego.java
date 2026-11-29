@@ -26,8 +26,8 @@ public final class HiloJuego implements Runnable {
      * Crea el hilo del bucle de juego.
      *
      * @param controlador controlador que aplica las reglas
-     * @param panel panel que se repinta en cada paso
-     * @param estado partida que este hilo tiene permitido avanzar
+     * @param panel       panel que se repinta en cada paso
+     * @param estado      partida que este hilo tiene permitido avanzar
      */
     public HiloJuego(ControladorJuego controlador, PanelJuego panel, EstadoJuego estado) {
         this.controlador = controlador;

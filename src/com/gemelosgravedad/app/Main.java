@@ -2,11 +2,10 @@ package com.gemelosgravedad.app;
 
 import com.gemelosgravedad.controlador.ControladorNavegacion;
 import com.gemelosgravedad.recursos.GestorSonidos;
+
+import javax.swing.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.swing.SwingUtilities;
-import javax.swing.UIManager;
-import javax.swing.UnsupportedLookAndFeelException;
 
 /**
  * Punto de entrada de la aplicacion.
@@ -21,7 +20,7 @@ public final class Main {
 
     private static final Logger REGISTRO = Logger.getLogger(Main.class.getName());
 
-    private Main  () {
+    private Main() {
     }
 
     /**

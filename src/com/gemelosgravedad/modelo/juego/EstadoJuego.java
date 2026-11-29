@@ -5,7 +5,8 @@ import com.gemelosgravedad.modelo.datos.Plataforma;
 import com.gemelosgravedad.modelo.entidades.Enemigo;
 import com.gemelosgravedad.modelo.entidades.Entidad;
 import com.gemelosgravedad.modelo.entidades.Jugador;
-import java.awt.Color;
+
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -24,16 +25,24 @@ import java.util.List;
  */
 public class EstadoJuego {
 
-    /** Ancho logico de la partida en pixeles. */
+    /**
+     * Ancho logico de la partida en pixeles.
+     */
     public static final int ANCHO = 1000;
 
-    /** Alto logico de la partida en pixeles. */
+    /**
+     * Alto logico de la partida en pixeles.
+     */
     public static final int ALTO = 640;
 
-    /** Altura de la banda superior del escenario. */
+    /**
+     * Altura de la banda superior del escenario.
+     */
     public static final int TECHO = 64;
 
-    /** Coordenada vertical donde comienza el piso. */
+    /**
+     * Coordenada vertical donde comienza el piso.
+     */
     public static final int PISO = 580;
 
     /**
@@ -88,7 +97,7 @@ public class EstadoJuego {
      * vidas, el puntaje y los power-ups siguen siendo compartidos.</p>
      *
      * @param nombreJugador nombre individual o combinado del equipo
-     * @param dosJugadores {@code true} para el modo cooperativo
+     * @param dosJugadores  {@code true} para el modo cooperativo
      */
     public EstadoJuego(String nombreJugador, boolean dosJugadores) {
         this.nombreJugador = nombreJugador;
@@ -154,7 +163,7 @@ public class EstadoJuego {
     /**
      * Cuelga al jugador si paso el borde y su companero sigue apoyado.
      *
-     * @param jugador jugador que puede haber caido
+     * @param jugador   jugador que puede haber caido
      * @param companero jugador que puede servir de ancla
      */
     private void revisarCaida(Jugador jugador, Jugador companero) {
@@ -225,7 +234,7 @@ public class EstadoJuego {
      * su propio gemelo sin arrastrar al companero. Si la soga queda tensa, el
      * que se aleja se detiene para no separar al equipo.</p>
      *
-     * @param jugador gemelo que recibe la orden
+     * @param jugador   gemelo que recibe la orden
      * @param direccion {@code -1} a la izquierda, {@code 1} a la derecha
      */
     public synchronized void mover(Jugador jugador, int direccion) {
@@ -246,10 +255,10 @@ public class EstadoJuego {
      * gemelo quedo colgado), el movimiento que la reduce se permite. Solo se
      * bloquea el movimiento que la aumenta.</p>
      *
-     * @param jugador gemelo que acaba de moverse
-     * @param companero otro gemelo de la partida
+     * @param jugador        gemelo que acaba de moverse
+     * @param companero      otro gemelo de la partida
      * @param distanciaAntes separacion horizontal antes del movimiento
-     * @param direccion direccion solicitada
+     * @param direccion      direccion solicitada
      */
     private void limitarSoga(Jugador jugador, Jugador companero,
                              int distanciaAntes, int direccion) {
@@ -266,7 +275,7 @@ public class EstadoJuego {
     /**
      * Calcula la separacion horizontal entre los centros de dos gemelos.
      *
-     * @param uno primer gemelo
+     * @param uno  primer gemelo
      * @param otro segundo gemelo
      * @return distancia en pixeles entre sus centros
      */

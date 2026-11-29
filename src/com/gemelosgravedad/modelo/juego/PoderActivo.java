@@ -31,8 +31,8 @@ public class PoderActivo {
      * Activa un power-up para los dos gemelos y desactiva el anterior.
      *
      * @param nuevoTipo tipo de power-up que se activa
-     * @param piso gemelo que camina por el piso
-     * @param techo gemelo que cuelga del techo
+     * @param piso      gemelo que camina por el piso
+     * @param techo     gemelo que cuelga del techo
      */
     public synchronized void activar(TipoPowerUp nuevoTipo, Jugador piso, Jugador techo) {
         desactivar(piso, techo);
@@ -55,7 +55,7 @@ public class PoderActivo {
     /**
      * Descuenta un segundo de duracion y desactiva el poder al llegar a cero.
      *
-     * @param piso gemelo que camina por el piso
+     * @param piso  gemelo que camina por el piso
      * @param techo gemelo que cuelga del techo
      */
     public synchronized void actualizarSegundo(Jugador piso, Jugador techo) {
@@ -70,7 +70,7 @@ public class PoderActivo {
     /**
      * Desactiva el poder actual y restaura el tamano normal de los gemelos.
      *
-     * @param piso gemelo que camina por el piso
+     * @param piso  gemelo que camina por el piso
      * @param techo gemelo que cuelga del techo
      */
     public synchronized void desactivar(Jugador piso, Jugador techo) {

@@ -1,7 +1,6 @@
 package com.gemelosgravedad.modelo.entidades;
 
-import java.awt.Color;
-import java.awt.Graphics2D;
+import java.awt.*;
 
 /**
  * Enemigo que camina cabeza abajo por el techo.
@@ -18,8 +17,8 @@ public final class EnemigoTecho extends Enemigo {
     /**
      * Crea un enemigo de techo.
      *
-     * @param x coordenada horizontal inicial
-     * @param y coordenada vertical inicial
+     * @param x         coordenada horizontal inicial
+     * @param y         coordenada vertical inicial
      * @param velocidad velocidad de avance horizontal
      */
     public EnemigoTecho(int x, int y, double velocidad) {

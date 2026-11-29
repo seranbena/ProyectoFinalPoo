@@ -2,6 +2,7 @@ package com.gemelosgravedad.modelo.datos;
 
 import com.gemelosgravedad.modelo.entidades.Jugador;
 import com.gemelosgravedad.modelo.juego.Nivel;
+
 import java.util.Objects;
 
 /**
@@ -28,13 +29,19 @@ public record Plataforma(int x, int y, int ancho, int alto, Tipo tipo) {
      */
     public enum Tipo {
 
-        /** Tramo de piso que solo sostiene a la gravedad normal. */
+        /**
+         * Tramo de piso que solo sostiene a la gravedad normal.
+         */
         SUELO,
 
-        /** Plataforma flotante que sirve para ambas gravedades. */
+        /**
+         * Plataforma flotante que sirve para ambas gravedades.
+         */
         FLOTANTE,
 
-        /** Tramo de techo que solo sostiene a la gravedad invertida. */
+        /**
+         * Tramo de techo que solo sostiene a la gravedad invertida.
+         */
         TECHO;
 
         /**

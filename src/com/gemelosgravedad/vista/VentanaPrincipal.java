@@ -2,18 +2,11 @@ package com.gemelosgravedad.vista;
 
 import com.gemelosgravedad.modelo.juego.EstadoJuego;
 import com.gemelosgravedad.recursos.GestorRecursos;
-import com.gemelosgravedad.vista.pantalla.PantallaBienvenida;
-import com.gemelosgravedad.vista.pantalla.PantallaGameOver;
-import com.gemelosgravedad.vista.pantalla.PantallaInstrucciones;
-import com.gemelosgravedad.vista.pantalla.PantallaModo;
-import com.gemelosgravedad.vista.pantalla.PantallaNombre;
-import com.gemelosgravedad.vista.pantalla.PantallaTop3;
-import java.awt.CardLayout;
-import java.awt.Dimension;
-import java.awt.Image;
+import com.gemelosgravedad.vista.pantalla.*;
+
+import javax.swing.*;
+import java.awt.*;
 import java.io.Serial;
-import javax.swing.JFrame;
-import javax.swing.JPanel;
 
 /**
  * Unica ventana del juego.
@@ -38,38 +31,56 @@ public final class VentanaPrincipal extends JFrame {
     private static final String GAME_OVER = "GAME_OVER";
     private static final String TOP3 = "TOP3";
 
-    /** Panel con las tarjetas de las pantallas. */
+    /**
+     * Panel con las tarjetas de las pantallas.
+     */
     private final CardLayout tarjetas;
 
-    /** Contenedor raiz que cambia de tarjeta. */
+    /**
+     * Contenedor raiz que cambia de tarjeta.
+     */
     private final JPanel contenedor;
 
-    /** Pantalla inicial con el menu principal. */
+    /**
+     * Pantalla inicial con el menu principal.
+     */
     private final PantallaBienvenida pantallaBienvenida;
 
-    /** Manual de operaciones. */
+    /**
+     * Manual de operaciones.
+     */
     private final PantallaInstrucciones pantallaInstrucciones;
 
-    /** Seleccion entre uno y dos jugadores. */
+    /**
+     * Seleccion entre uno y dos jugadores.
+     */
     private final PantallaModo pantallaModo;
 
-    /** Formulario de identificacion del jugador. */
+    /**
+     * Formulario de identificacion del jugador.
+     */
     private final PantallaNombre pantallaNombre;
 
-    /** Panel donde se dibuja la partida. */
+    /**
+     * Panel donde se dibuja la partida.
+     */
     private final PanelJuego panelJuego;
 
-    /** Pantalla de resultado final. */
+    /**
+     * Pantalla de resultado final.
+     */
     private final PantallaGameOver pantallaGameOver;
 
-    /** Tabla de records. */
+    /**
+     * Tabla de records.
+     */
     private final PantallaTop3 pantallaTop3;
 
     /**
      * Crea la ventana, sus pantallas y muestra la bienvenida.
      */
     public VentanaPrincipal() {
-        super("Gemelos de Gravedad");
+        super("BESSONS DE GRAVETAT");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
 

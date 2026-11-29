@@ -1,12 +1,9 @@
 package com.gemelosgravedad.vista.dibujo;
 
 import com.gemelosgravedad.modelo.entidades.Jugador;
-import com.gemelosgravedad.vista.componente.EstiloBrutal;
-import java.awt.BasicStroke;
-import java.awt.Color;
-import java.awt.Graphics2D;
-import java.awt.Polygon;
-import java.awt.RenderingHints;
+import com.gemelosgravedad.vista.componente.EstiloVisual;
+
+import java.awt.*;
 import java.awt.geom.QuadCurve2D;
 
 /**
@@ -46,10 +43,10 @@ public final class DibujoCuerda {
     /**
      * Dibuja la soga entre los dos gemelos.
      *
-     * @param g contexto grafico
-     * @param azul gemelo azul
+     * @param g        contexto grafico
+     * @param azul     gemelo azul
      * @param amarillo gemelo amarillo
-     * @param tick contador de pasos para la animacion
+     * @param tick     contador de pasos para la animacion
      */
     public static void dibujar(Graphics2D g, Jugador azul, Jugador amarillo, int tick) {
         if (azul == null || amarillo == null) {
@@ -85,7 +82,7 @@ public final class DibujoCuerda {
         g.setStroke(TRAZO_SOGA);
         g.draw(curva);
 
-        g.setColor(EstiloBrutal.AMARILLO);
+        g.setColor(EstiloVisual.AMARILLO);
         g.setStroke(TRAZO_GUIA);
         g.draw(curva);
 
@@ -95,21 +92,21 @@ public final class DibujoCuerda {
         Punto centro = punto(curva, 0.5);
         g.setColor(CUERDA);
         g.fillRect((int) centro.x() - 7, (int) centro.y() - 7, 14, 14);
-        g.setColor(EstiloBrutal.AMARILLO);
+        g.setColor(EstiloVisual.AMARILLO);
         g.fillRect((int) centro.x() - 2, (int) centro.y() - 2, 4, 4);
     }
 
     /**
      * Dibuja la soga tensa con vibracion y un rombo de aviso.
      *
-     * @param g contexto grafico
-     * @param x1 coordenada horizontal del primer gemelo
-     * @param y1 coordenada vertical del primer gemelo
-     * @param x2 coordenada horizontal del segundo gemelo
-     * @param y2 coordenada vertical del segundo gemelo
+     * @param g     contexto grafico
+     * @param x1    coordenada horizontal del primer gemelo
+     * @param y1    coordenada vertical del primer gemelo
+     * @param x2    coordenada horizontal del segundo gemelo
+     * @param y2    coordenada vertical del segundo gemelo
      * @param perpX componente horizontal de la perpendicular
      * @param perpY componente vertical de la perpendicular
-     * @param tick contador de pasos
+     * @param tick  contador de pasos
      */
     private static void dibujarTensa(Graphics2D g, double x1, double y1,
                                      double x2, double y2, double perpX,
@@ -128,11 +125,11 @@ public final class DibujoCuerda {
         g.setStroke(TRAZO_SOGA);
         g.drawLine((int) ax, (int) ay, (int) bx, (int) by);
 
-        g.setColor(EstiloBrutal.ROJO);
+        g.setColor(EstiloVisual.ROJO);
         g.setStroke(TRAZO_TENSA_ROJO);
         g.drawLine((int) ax, (int) ay, (int) bx, (int) by);
 
-        g.setColor(EstiloBrutal.AMARILLO);
+        g.setColor(EstiloVisual.AMARILLO);
         g.setStroke(new BasicStroke(2f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER,
                 1f, new float[]{8f, 6f}, (float) (tick * 0.6)));
         g.drawLine((int) ax, (int) ay, (int) bx, (int) by);
@@ -152,7 +149,7 @@ public final class DibujoCuerda {
         diamante.addPoint(mx + pulso, my);
         diamante.addPoint(mx, my + pulso);
         diamante.addPoint(mx - pulso, my);
-        g.setColor(EstiloBrutal.NEGRO);
+        g.setColor(EstiloVisual.NEGRO);
         g.fillPolygon(diamante);
 
         int interior = pulso - 5;
@@ -161,11 +158,11 @@ public final class DibujoCuerda {
         centro.addPoint(mx + interior, my);
         centro.addPoint(mx, my + interior);
         centro.addPoint(mx - interior, my);
-        g.setColor((tick / 10) % 2 == 0 ? EstiloBrutal.AMARILLO : EstiloBrutal.ROJO);
+        g.setColor((tick / 10) % 2 == 0 ? EstiloVisual.AMARILLO : EstiloVisual.ROJO);
         g.fillPolygon(centro);
 
-        g.setFont(EstiloBrutal.mono(13));
-        g.setColor(EstiloBrutal.NEGRO);
+        g.setFont(EstiloVisual.mono(13));
+        g.setColor(EstiloVisual.NEGRO);
         g.drawString("!", mx - 3, my + 5);
     }
 
@@ -173,7 +170,7 @@ public final class DibujoCuerda {
      * Calcula un punto de la curva cuadratica.
      *
      * @param curva curva de la soga
-     * @param t parametro entre cero y uno
+     * @param t     parametro entre cero y uno
      * @return punto interpolado
      */
     private static Punto punto(QuadCurve2D curva, double t) {
@@ -188,7 +185,7 @@ public final class DibujoCuerda {
     /**
      * Dibuja una abrazadera metalica sobre la soga.
      *
-     * @param g contexto grafico
+     * @param g     contexto grafico
      * @param punto posicion de la abrazadera
      */
     private static void dibujarAbrazadera(Graphics2D g, Punto punto) {
@@ -196,7 +193,7 @@ public final class DibujoCuerda {
         int y = (int) Math.round(punto.y());
         g.setColor(CUERDA);
         g.fillRect(x - 8, y - 6, 16, 12);
-        g.setColor(EstiloBrutal.AMARILLO);
+        g.setColor(EstiloVisual.AMARILLO);
         g.fillRect(x - 5, y - 3, 10, 6);
         g.setColor(CUERDA);
         g.fillRect(x - 2, y - 1, 4, 2);

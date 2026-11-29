@@ -1,8 +1,8 @@
 package com.gemelosgravedad.modelo.entidades;
 
 import com.gemelosgravedad.modelo.juego.EstadoJuego;
-import java.awt.Color;
-import java.awt.Graphics2D;
+
+import java.awt.*;
 
 /**
  * Enemigo volador que avanza y sube o baja en forma de onda.
@@ -30,8 +30,8 @@ public final class EnemigoVolador extends Enemigo {
     /**
      * Crea un enemigo volador.
      *
-     * @param x coordenada horizontal inicial
-     * @param y coordenada vertical central de la oscilacion
+     * @param x         coordenada horizontal inicial
+     * @param y         coordenada vertical central de la oscilacion
      * @param velocidad velocidad de avance horizontal
      */
     public EnemigoVolador(int x, int y, double velocidad) {

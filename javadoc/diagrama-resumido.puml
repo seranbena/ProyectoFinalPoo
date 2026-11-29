@@ -1,0 +1,188 @@
+@startuml
+	top to bottom direction
+	set separator ::
+	hide members
+	hide circle
+	skinparam linetype ortho
+	skinparam packageStyle rectangle
+	skinparam defaultFontSize 10
+	skinparam padding 2
+	skinparam nodesep 8
+	skinparam ranksep 16
+
+	together {
+		package com.gemelosgravedad.app {
+			class Main
+		}
+
+		package com.gemelosgravedad.controlador {
+			class ControladorJuego
+			class ControladorNavegacion
+			class ControladorPuntajes
+			class HiloGenerador
+			class HiloJuego
+			class TemporizadoresJuego
+		}
+
+		package com.gemelosgravedad.recursos {
+			class GestorRecursos
+			class GestorSonidos
+			class LocalizadorRecursos
+		}
+
+		package com.gemelosgravedad.util {
+			class FormatoTiempo
+		}
+	}
+
+	together {
+		package com.gemelosgravedad.vista {
+			class PanelJuego
+			class VentanaPrincipal
+		}
+
+		package com.gemelosgravedad.vista.componente {
+			class BarraBrutal
+			class BotonEstilo
+			class EstiloBrutal
+			class FranjaPeligro
+			class PanelFondo
+			class PanelTarjeta
+			class TextoDuro
+		}
+
+		package com.gemelosgravedad.vista.dibujo {
+			class DibujoCuerda
+			class DibujoFondo
+			class DibujoHud
+			class DibujoPlataformas
+		}
+
+		package com.gemelosgravedad.vista.pantalla {
+			abstract class PantallaBase
+			class PantallaBienvenida
+			class PantallaGameOver
+			class PantallaInstrucciones
+			class PantallaModo
+			class PantallaNombre
+			class PantallaTop3
+		}
+	}
+
+	together {
+		package com.gemelosgravedad.modelo.juego {
+			class EstadoJuego
+			class GestorColisiones
+			class Marcador
+			class Nivel
+			class PoderActivo
+		}
+
+		package com.gemelosgravedad.modelo.interfaces {
+			interface Actualizable
+			interface Dibujable
+		}
+
+		package com.gemelosgravedad.modelo.datos {
+			enum Efecto
+			class Plataforma
+			enum Plataforma.Tipo
+			class Puntaje
+			class RegistroPartida
+			enum TipoPowerUp
+		}
+
+		package com.gemelosgravedad.modelo.entidades {
+			class Cristal
+			abstract class Enemigo
+			class EnemigoCaminante
+			class EnemigoTecho
+			class EnemigoVolador
+			abstract class Entidad
+			abstract class EntidadDesplazable
+			class Jugador
+			abstract class ObjetoFlotante
+			class OrbeCambio
+			class PowerUp
+		}
+	}
+
+	' === Herencia e implementacion ===
+	com.gemelosgravedad.modelo.datos::Plataforma +-- com.gemelosgravedad.modelo.datos::Plataforma.Tipo
+	com.gemelosgravedad.modelo.interfaces::Actualizable <|.. com.gemelosgravedad.modelo.entidades::Entidad
+	com.gemelosgravedad.modelo.interfaces::Dibujable <|.. com.gemelosgravedad.modelo.entidades::Entidad
+	com.gemelosgravedad.modelo.entidades::Entidad <|-- com.gemelosgravedad.modelo.entidades::EntidadDesplazable
+	com.gemelosgravedad.modelo.entidades::Entidad <|-- com.gemelosgravedad.modelo.entidades::Jugador
+	com.gemelosgravedad.modelo.entidades::EntidadDesplazable <|-- com.gemelosgravedad.modelo.entidades::Cristal
+	com.gemelosgravedad.modelo.entidades::EntidadDesplazable <|-- com.gemelosgravedad.modelo.entidades::Enemigo
+	com.gemelosgravedad.modelo.entidades::EntidadDesplazable <|-- com.gemelosgravedad.modelo.entidades::ObjetoFlotante
+	com.gemelosgravedad.modelo.entidades::Enemigo <|-- com.gemelosgravedad.modelo.entidades::EnemigoCaminante
+	com.gemelosgravedad.modelo.entidades::Enemigo <|-- com.gemelosgravedad.modelo.entidades::EnemigoTecho
+	com.gemelosgravedad.modelo.entidades::Enemigo <|-- com.gemelosgravedad.modelo.entidades::EnemigoVolador
+	com.gemelosgravedad.modelo.entidades::ObjetoFlotante <|-- com.gemelosgravedad.modelo.entidades::OrbeCambio
+	com.gemelosgravedad.modelo.entidades::ObjetoFlotante <|-- com.gemelosgravedad.modelo.entidades::PowerUp
+
+	com.gemelosgravedad.vista.componente::PanelFondo <|-- com.gemelosgravedad.vista.pantalla::PantallaBase
+	com.gemelosgravedad.vista.pantalla::PantallaBase <|-- com.gemelosgravedad.vista.pantalla::PantallaBienvenida
+	com.gemelosgravedad.vista.pantalla::PantallaBase <|-- com.gemelosgravedad.vista.pantalla::PantallaGameOver
+	com.gemelosgravedad.vista.pantalla::PantallaBase <|-- com.gemelosgravedad.vista.pantalla::PantallaInstrucciones
+	com.gemelosgravedad.vista.pantalla::PantallaBase <|-- com.gemelosgravedad.vista.pantalla::PantallaModo
+	com.gemelosgravedad.vista.pantalla::PantallaBase <|-- com.gemelosgravedad.vista.pantalla::PantallaNombre
+	com.gemelosgravedad.vista.pantalla::PantallaBase <|-- com.gemelosgravedad.vista.pantalla::PantallaTop3
+
+	' === Relaciones internas de Vista ===
+	com.gemelosgravedad.vista::VentanaPrincipal --> com.gemelosgravedad.vista::PanelJuego
+	com.gemelosgravedad.vista::VentanaPrincipal --> com.gemelosgravedad.vista.pantalla::PantallaBienvenida
+	com.gemelosgravedad.vista::VentanaPrincipal --> com.gemelosgravedad.vista.pantalla::PantallaInstrucciones
+	com.gemelosgravedad.vista::VentanaPrincipal --> com.gemelosgravedad.vista.pantalla::PantallaModo
+	com.gemelosgravedad.vista::VentanaPrincipal --> com.gemelosgravedad.vista.pantalla::PantallaNombre
+	com.gemelosgravedad.vista::VentanaPrincipal --> com.gemelosgravedad.vista.pantalla::PantallaGameOver
+	com.gemelosgravedad.vista::VentanaPrincipal --> com.gemelosgravedad.vista.pantalla::PantallaTop3
+	com.gemelosgravedad.vista::PanelJuego ..> com.gemelosgravedad.vista.dibujo::DibujoFondo
+	com.gemelosgravedad.vista::PanelJuego ..> com.gemelosgravedad.vista.dibujo::DibujoPlataformas
+	com.gemelosgravedad.vista::PanelJuego ..> com.gemelosgravedad.vista.dibujo::DibujoCuerda
+	com.gemelosgravedad.vista::PanelJuego ..> com.gemelosgravedad.vista.dibujo::DibujoHud
+
+	' === Relaciones internas de Modelo ===
+	com.gemelosgravedad.modelo.juego::EstadoJuego --> com.gemelosgravedad.modelo.juego::Marcador
+	com.gemelosgravedad.modelo.juego::EstadoJuego --> com.gemelosgravedad.modelo.juego::PoderActivo
+	com.gemelosgravedad.modelo.juego::EstadoJuego --> com.gemelosgravedad.modelo.juego::GestorColisiones
+	com.gemelosgravedad.modelo.juego::EstadoJuego --> com.gemelosgravedad.modelo.entidades::Jugador
+	com.gemelosgravedad.modelo.juego::EstadoJuego --> com.gemelosgravedad.modelo.entidades::Entidad
+	com.gemelosgravedad.modelo.juego::EstadoJuego --> com.gemelosgravedad.modelo.datos::Plataforma
+	com.gemelosgravedad.modelo.juego::EstadoJuego --> com.gemelosgravedad.modelo.datos::Efecto
+	com.gemelosgravedad.modelo.juego::GestorColisiones --> com.gemelosgravedad.modelo.entidades::Jugador
+	com.gemelosgravedad.modelo.juego::GestorColisiones --> com.gemelosgravedad.modelo.juego::Marcador
+	com.gemelosgravedad.modelo.juego::GestorColisiones --> com.gemelosgravedad.modelo.juego::PoderActivo
+	com.gemelosgravedad.modelo.datos::RegistroPartida --> com.gemelosgravedad.modelo.datos::Puntaje
+
+	' === Relaciones MVC (App -> Controlador <-> Vista -> Modelo) ===
+	com.gemelosgravedad.app::Main ..> com.gemelosgravedad.controlador::ControladorNavegacion
+	com.gemelosgravedad.app::Main ..> com.gemelosgravedad.recursos::GestorSonidos
+	com.gemelosgravedad.controlador::ControladorNavegacion --> com.gemelosgravedad.controlador::ControladorPuntajes
+	com.gemelosgravedad.controlador::ControladorNavegacion --> com.gemelosgravedad.controlador::ControladorJuego
+	com.gemelosgravedad.controlador::ControladorNavegacion --> com.gemelosgravedad.vista::VentanaPrincipal
+	com.gemelosgravedad.controlador::ControladorNavegacion ..> com.gemelosgravedad.modelo.datos::RegistroPartida
+	com.gemelosgravedad.controlador::ControladorPuntajes ..> com.gemelosgravedad.modelo.datos::RegistroPartida
+	com.gemelosgravedad.controlador::ControladorJuego --> com.gemelosgravedad.controlador::TemporizadoresJuego
+	com.gemelosgravedad.controlador::ControladorJuego --> com.gemelosgravedad.controlador::HiloJuego
+	com.gemelosgravedad.controlador::ControladorJuego --> com.gemelosgravedad.controlador::HiloGenerador
+	com.gemelosgravedad.controlador::ControladorJuego --> com.gemelosgravedad.vista::PanelJuego
+	com.gemelosgravedad.controlador::ControladorJuego --> com.gemelosgravedad.modelo.juego::EstadoJuego
+	com.gemelosgravedad.controlador::HiloJuego --> com.gemelosgravedad.vista::PanelJuego
+	com.gemelosgravedad.controlador::HiloJuego --> com.gemelosgravedad.modelo.juego::EstadoJuego
+	com.gemelosgravedad.controlador::HiloGenerador --> com.gemelosgravedad.modelo.juego::EstadoJuego
+	com.gemelosgravedad.controlador::HiloGenerador ..> com.gemelosgravedad.modelo.entidades::Entidad
+	com.gemelosgravedad.controlador::TemporizadoresJuego --> com.gemelosgravedad.vista::PanelJuego
+	com.gemelosgravedad.controlador::TemporizadoresJuego --> com.gemelosgravedad.modelo.juego::EstadoJuego
+	com.gemelosgravedad.vista::PanelJuego ..> com.gemelosgravedad.modelo.juego::EstadoJuego
+	com.gemelosgravedad.vista.dibujo::DibujoHud ..> com.gemelosgravedad.modelo.juego::EstadoJuego
+	com.gemelosgravedad.vista.dibujo::DibujoPlataformas ..> com.gemelosgravedad.modelo.juego::EstadoJuego
+	com.gemelosgravedad.vista.pantalla::PantallaTop3 ..> com.gemelosgravedad.modelo.datos::RegistroPartida
+	com.gemelosgravedad.vista.pantalla::PantallaGameOver ..> com.gemelosgravedad.modelo.datos::Puntaje
+	com.gemelosgravedad.vista::VentanaPrincipal ..> com.gemelosgravedad.recursos::GestorRecursos
+
+	' === Orden visual compacto para PDF ===
+	com.gemelosgravedad.controlador::ControladorJuego -[hidden]down- com.gemelosgravedad.vista::PanelJuego
+	com.gemelosgravedad.vista::PanelJuego -[hidden]down- com.gemelosgravedad.modelo.juego::EstadoJuego
+@enduml

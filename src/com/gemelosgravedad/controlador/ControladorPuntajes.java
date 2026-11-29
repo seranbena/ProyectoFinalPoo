@@ -2,6 +2,7 @@ package com.gemelosgravedad.controlador;
 
 import com.gemelosgravedad.modelo.datos.Puntaje;
 import com.gemelosgravedad.modelo.datos.RegistroPartida;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -31,6 +32,12 @@ public final class ControladorPuntajes {
     private static final Path ARCHIVO = Path.of("data", "historial.txt");
     private static final DateTimeFormatter FORMATO_FECHA =
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm", Locale.ROOT);
+
+    /**
+     * Crea un controlador de puntajes listo para leer y guardar el historial.
+     */
+    public ControladorPuntajes() {
+    }
 
     /**
      * Devuelve la fecha y hora actual con el formato usado en el historial.
@@ -70,7 +77,7 @@ public final class ControladorPuntajes {
      * Carga todas las partidas validas del historial.
      *
      * @return registro con las partidas encontradas; vacio si el archivo no
-     *         existe o no se puede leer
+     * existe o no se puede leer
      */
     public RegistroPartida cargar() {
         RegistroPartida registro = new RegistroPartida();

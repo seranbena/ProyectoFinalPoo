@@ -1,7 +1,6 @@
 package com.gemelosgravedad.modelo.entidades;
 
-import java.awt.Color;
-import java.awt.Graphics2D;
+import java.awt.*;
 
 /**
  * Enemigo que camina por el piso.
@@ -21,8 +20,8 @@ public final class EnemigoCaminante extends Enemigo {
     /**
      * Crea un enemigo caminante.
      *
-     * @param x coordenada horizontal inicial
-     * @param y coordenada vertical inicial
+     * @param x         coordenada horizontal inicial
+     * @param y         coordenada vertical inicial
      * @param velocidad velocidad de avance horizontal
      */
     public EnemigoCaminante(int x, int y, double velocidad) {

@@ -1,14 +1,10 @@
 package com.gemelosgravedad.vista.componente;
 
 import com.gemelosgravedad.recursos.GestorRecursos;
-import java.awt.BasicStroke;
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.Image;
-import java.awt.RenderingHints;
+
+import javax.swing.*;
+import java.awt.*;
 import java.io.Serial;
-import javax.swing.JPanel;
 
 /**
  * Fondo de papel con rejilla tecnica, marco negro y barra roja lateral.
@@ -22,20 +18,17 @@ public class PanelFondo extends JPanel {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    private static final Color REJILLA = new Color(214, 208, 194);
-    private static final Color REJILLA_FUERTE = new Color(195, 188, 173);
-    private static final Color CRUZ = new Color(178, 171, 156);
+    private static final Color REJILLA = new Color(228, 228, 228);
+    private static final Color REJILLA_FUERTE = new Color(210, 210, 210);
+    private static final Color CRUZ = new Color(175, 175, 175);
     private static final int PASO_REJILLA = 40;
     private static final int PASO_REJILLA_FUERTE = 200;
-    private static final int BARRA_LATERAL = 12;
-    private static final int MARCO = 8;
-    private static final int MARCA_ESQUINA = 10;
-    private static final int MARGEN_MARCA = 24;
     private static final BasicStroke TRAZO_FINO = new BasicStroke(1f);
-    private static final BasicStroke TRAZO_MEDIO = new BasicStroke(2f);
-    private static final BasicStroke TRAZO_MARCO = new BasicStroke(MARCO);
+    private static final BasicStroke TRAZO_MEDIO = new BasicStroke(1.2f);
 
-    /** Imagen opcional de fondo; {@code null} si no se configuro o no existe. */
+    /**
+     * Imagen opcional de fondo; {@code null} si no se configuro o no existe.
+     */
     private final transient Image imagenFondo;
 
     /**
@@ -69,7 +62,6 @@ public class PanelFondo extends JPanel {
             } else {
                 dibujarPapel(g2, ancho, alto);
             }
-            dibujarMarco(g2, ancho, alto);
         } finally {
             g2.dispose();
         }
@@ -78,9 +70,9 @@ public class PanelFondo extends JPanel {
     /**
      * Dibuja la imagen escalada para cubrir todo el panel sin deformarla.
      *
-     * @param g2 contexto grafico
+     * @param g2    contexto grafico
      * @param ancho ancho del panel
-     * @param alto alto del panel
+     * @param alto  alto del panel
      */
     private void dibujarImagenCubriendo(Graphics2D g2, int ancho, int alto) {
         int anchoImagen = imagenFondo.getWidth(null);
@@ -101,12 +93,12 @@ public class PanelFondo extends JPanel {
     /**
      * Dibuja el fondo procedural de papel y rejilla.
      *
-     * @param g2 contexto grafico
+     * @param g2    contexto grafico
      * @param ancho ancho del panel
-     * @param alto alto del panel
+     * @param alto  alto del panel
      */
     private void dibujarPapel(Graphics2D g2, int ancho, int alto) {
-        g2.setColor(EstiloBrutal.PAPEL);
+        g2.setColor(EstiloVisual.PAPEL);
         g2.fillRect(0, 0, ancho, alto);
 
         g2.setColor(REJILLA);
@@ -129,28 +121,8 @@ public class PanelFondo extends JPanel {
 
         for (int x = PASO_REJILLA_FUERTE; x < ancho; x += PASO_REJILLA_FUERTE) {
             for (int y = PASO_REJILLA_FUERTE; y < alto; y += PASO_REJILLA_FUERTE) {
-                EstiloBrutal.cruz(g2, x, y, 11, CRUZ);
+                EstiloVisual.cruz(g2, x, y, 11, CRUZ);
             }
         }
-    }
-
-    /**
-     * Dibuja la barra lateral roja, el marco negro y las marcas de esquina.
-     *
-     * @param g2 contexto grafico
-     * @param ancho ancho del panel
-     * @param alto alto del panel
-     */
-    private void dibujarMarco(Graphics2D g2, int ancho, int alto) {
-        g2.setColor(EstiloBrutal.ROJO);
-        g2.fillRect(0, 0, BARRA_LATERAL, alto);
-
-        g2.setColor(EstiloBrutal.NEGRO);
-        g2.setStroke(TRAZO_MARCO);
-        g2.drawRect(MARCO / 2, MARCO / 2, ancho - MARCO, alto - MARCO);
-
-        g2.fillRect(MARGEN_MARCA, MARGEN_MARCA, MARCA_ESQUINA, MARCA_ESQUINA);
-        g2.fillRect(ancho - MARGEN_MARCA - MARCA_ESQUINA,
-                alto - MARGEN_MARCA - MARCA_ESQUINA, MARCA_ESQUINA, MARCA_ESQUINA);
     }
 }

@@ -2,7 +2,8 @@ package com.gemelosgravedad.controlador;
 
 import com.gemelosgravedad.modelo.juego.EstadoJuego;
 import com.gemelosgravedad.vista.PanelJuego;
-import javax.swing.Timer;
+
+import javax.swing.*;
 
 /**
  * Agrupa los temporizadores de la partida: el cronometro y el parpadeo de

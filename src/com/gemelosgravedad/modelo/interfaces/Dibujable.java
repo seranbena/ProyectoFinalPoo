@@ -1,6 +1,6 @@
 package com.gemelosgravedad.modelo.interfaces;
 
-import java.awt.Graphics2D;
+import java.awt.*;
 
 /**
  * Contrato de los elementos que se dibujan en el panel de juego.
