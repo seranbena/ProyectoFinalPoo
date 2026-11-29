@@ -97,7 +97,8 @@ public final class GestorSonidos {
             clip = AudioSystem.getClip();
             clip.open(audio);
             return clip;
-        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+        } catch (UnsupportedAudioFileException | IOException
+                | LineUnavailableException | IllegalArgumentException e) {
             if (clip != null) {
                 clip.close();
             }
