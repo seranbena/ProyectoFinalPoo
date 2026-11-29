@@ -19,12 +19,12 @@ public abstract sealed class Enemigo extends EntidadDesplazable
     /**
      * Crea un enemigo y carga su animacion.
      *
-     * @param x coordenada horizontal inicial
-     * @param y coordenada vertical inicial
-     * @param ancho ancho del rectangulo de colision
-     * @param alto alto del rectangulo de colision
-     * @param velocidad velocidad de avance horizontal
-     * @param carpetaSprites carpeta de sprites dentro de {@code resources}
+     * @param x               coordenada horizontal inicial
+     * @param y               coordenada vertical inicial
+     * @param ancho           ancho del rectangulo de colision
+     * @param alto            alto del rectangulo de colision
+     * @param velocidad       velocidad de avance horizontal
+     * @param carpetaSprites  carpeta de sprites dentro de {@code resources}
      * @param cantidadCuadros numero de cuadros de la animacion
      */
     protected Enemigo(int x, int y, int ancho, int alto, double velocidad,

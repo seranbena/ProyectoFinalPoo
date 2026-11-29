@@ -12,16 +12,24 @@ import com.gemelosgravedad.util.FormatoTiempo;
  */
 public class Marcador {
 
-    /** Vidas con las que comienza una partida. */
+    /**
+     * Vidas con las que comienza una partida.
+     */
     public static final int VIDAS_INICIALES = 3;
 
-    /** Puntos que se suman por cada segundo sobrevivido. */
+    /**
+     * Puntos que se suman por cada segundo sobrevivido.
+     */
     public static final int PUNTOS_POR_SEGUNDO = 2;
 
-    /** Segundos de invulnerabilidad que se otorgan al recibir un golpe. */
+    /**
+     * Segundos de invulnerabilidad que se otorgan al recibir un golpe.
+     */
     public static final int SEGUNDOS_INVULNERABILIDAD = 2;
 
-    /** Segundos que deben transcurrir para subir de nivel. */
+    /**
+     * Segundos que deben transcurrir para subir de nivel.
+     */
     public static final int SEGUNDOS_POR_NIVEL = 10;
 
     private int vidas = VIDAS_INICIALES;

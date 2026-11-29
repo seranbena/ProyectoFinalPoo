@@ -1,6 +1,7 @@
 package com.gemelosgravedad.modelo.datos;
 
 import com.gemelosgravedad.util.FormatoTiempo;
+
 import java.util.Optional;
 
 /**
@@ -19,10 +20,14 @@ import java.util.Optional;
  */
 public record Puntaje(String nombre, int puntos, int segundos, String fecha) {
 
-    /** Longitud maxima permitida para el nombre o el equipo. */
+    /**
+     * Longitud maxima permitida para el nombre o el equipo.
+     */
     public static final int NOMBRE_MAXIMO = 20;
 
-    /** Longitud maxima de cada nombre en el modo de dos jugadores. */
+    /**
+     * Longitud maxima de cada nombre en el modo de dos jugadores.
+     */
     public static final int NOMBRE_MAXIMO_2P = 12;
 
     private static final String NOMBRE_POR_DEFECTO = "SIN NOMBRE";
@@ -94,7 +99,7 @@ public record Puntaje(String nombre, int puntos, int segundos, String fecha) {
      *
      * @param linea linea leida del archivo
      * @return resultado reconstruido, o {@link Optional#empty()} si la linea no
-     *         es valida
+     * es valida
      */
     public static Optional<Puntaje> desdeLinea(String linea) {
         if (linea == null) {

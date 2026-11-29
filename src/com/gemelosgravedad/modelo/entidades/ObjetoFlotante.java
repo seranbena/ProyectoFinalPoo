@@ -21,12 +21,12 @@ public abstract sealed class ObjetoFlotante extends EntidadDesplazable
     /**
      * Crea un objeto flotante.
      *
-     * @param x coordenada horizontal inicial
-     * @param y coordenada vertical central de la oscilacion
-     * @param ancho ancho del rectangulo de colision
-     * @param alto alto del rectangulo de colision
-     * @param velocidad velocidad de avance horizontal
-     * @param amplitud desplazamiento vertical maximo en pixeles
+     * @param x                coordenada horizontal inicial
+     * @param y                coordenada vertical central de la oscilacion
+     * @param ancho            ancho del rectangulo de colision
+     * @param alto             alto del rectangulo de colision
+     * @param velocidad        velocidad de avance horizontal
+     * @param amplitud         desplazamiento vertical maximo en pixeles
      * @param velocidadAngular incremento del angulo por paso de simulacion
      */
     protected ObjetoFlotante(int x, int y, int ancho, int alto, double velocidad,

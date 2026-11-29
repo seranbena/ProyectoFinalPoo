@@ -1,5 +1,6 @@
 package com.gemelosgravedad.recursos;
 
+import javax.sound.sampled.*;
 import java.io.IOException;
 import java.net.URL;
 import java.util.HashMap;
@@ -7,12 +8,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.sound.sampled.AudioInputStream;
-import javax.sound.sampled.AudioSystem;
-import javax.sound.sampled.Clip;
-import javax.sound.sampled.FloatControl;
-import javax.sound.sampled.LineUnavailableException;
-import javax.sound.sampled.UnsupportedAudioFileException;
 
 /**
  * Carga los archivos {@code .wav} al iniciar y los reproduce con
@@ -26,19 +21,29 @@ import javax.sound.sampled.UnsupportedAudioFileException;
  */
 public final class GestorSonidos {
 
-    /** Clave del sonido que se reproduce al saltar. */
+    /**
+     * Clave del sonido que se reproduce al saltar.
+     */
     public static final String SALTO = "salto";
 
-    /** Clave del sonido que se reproduce al recoger un cristal. */
+    /**
+     * Clave del sonido que se reproduce al recoger un cristal.
+     */
     public static final String CRISTAL = "cristal";
 
-    /** Clave del sonido que se reproduce al recibir un golpe. */
+    /**
+     * Clave del sonido que se reproduce al recibir un golpe.
+     */
     public static final String GOLPE = "golpe";
 
-    /** Clave del sonido que se reproduce al terminar la partida. */
+    /**
+     * Clave del sonido que se reproduce al terminar la partida.
+     */
     public static final String GAME_OVER = "gameover";
 
-    /** Clave del sonido que se reproduce al recoger un power-up. */
+    /**
+     * Clave del sonido que se reproduce al recoger un power-up.
+     */
     public static final String POWER_UP = "powerup";
 
     private static final Logger REGISTRO = Logger.getLogger(GestorSonidos.class.getName());
@@ -141,7 +146,7 @@ public final class GestorSonidos {
     /**
      * Ajusta el volumen de un clip si el sistema lo permite.
      *
-     * @param clip clip que se quiere ajustar
+     * @param clip    clip que se quiere ajustar
      * @param volumen volumen lineal entre cero y uno
      */
     private static void ajustarVolumen(Clip clip, float volumen) {

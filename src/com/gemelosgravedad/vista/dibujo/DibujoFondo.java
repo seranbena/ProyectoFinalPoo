@@ -1,12 +1,9 @@
 package com.gemelosgravedad.vista.dibujo;
 
 import com.gemelosgravedad.modelo.juego.EstadoJuego;
-import com.gemelosgravedad.vista.componente.EstiloBrutal;
-import java.awt.BasicStroke;
-import java.awt.Color;
-import java.awt.Font;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
+import com.gemelosgravedad.vista.componente.EstiloVisual;
+
+import java.awt.*;
 import java.awt.geom.AffineTransform;
 
 /**
@@ -49,7 +46,7 @@ public final class DibujoFondo {
     /**
      * Pinta el fondo completo de la partida.
      *
-     * @param g contexto grafico
+     * @param g    contexto grafico
      * @param tick contador de pasos usado por las animaciones
      */
     public static void dibujar(Graphics2D g, int tick) {
@@ -72,7 +69,7 @@ public final class DibujoFondo {
     /**
      * Dibuja la rejilla tecnica y las marcas rojas que descienden.
      *
-     * @param g contexto grafico
+     * @param g    contexto grafico
      * @param tick contador de pasos
      */
     private static void dibujarRejilla(Graphics2D g, int tick) {
@@ -99,8 +96,8 @@ public final class DibujoFondo {
 
         for (int x = PASO_REJILLA_FUERTE; x < EstadoJuego.ANCHO; x += PASO_REJILLA_FUERTE) {
             for (int y = techo + PASO_REJILLA_FUERTE; y < piso;
-                    y += PASO_REJILLA_FUERTE) {
-                EstiloBrutal.cruz(g, x, y, 9, CRUZ);
+                 y += PASO_REJILLA_FUERTE) {
+                EstiloVisual.cruz(g, x, y, 9, CRUZ);
             }
         }
 
@@ -109,7 +106,7 @@ public final class DibujoFondo {
         g.drawLine(EstadoJuego.ANCHO / 2, techo + 10,
                 EstadoJuego.ANCHO / 2, piso - 10);
 
-        g.setColor(EstiloBrutal.ROJO);
+        g.setColor(EstiloVisual.GRIS_CLARO);
         int recorrido = piso - techo - 80;
         for (int i = 0; i < MARCAS_CENTRALES; i++) {
             int y = techo + 40 + ((i * SEPARACION_MARCAS + tick * 2) % recorrido);
@@ -124,11 +121,11 @@ public final class DibujoFondo {
      * @param g contexto grafico
      */
     private static void dibujarMarca(Graphics2D g) {
-        g.setFont(EstiloBrutal.titulo(ALTO_MARCA_GD));
+        g.setFont(EstiloVisual.titulo(ALTO_MARCA_GD));
         g.setColor(MARCA);
         g.drawString("GD", X_MARCA_GD, Y_MARCA_GD);
 
-        Font fuente = EstiloBrutal.mono(10);
+        Font fuente = EstiloVisual.mono(10);
         g.setFont(fuente);
         g.setColor(LEYENDA_LATERAL);
         AffineTransform original = g.getTransform();
@@ -143,17 +140,17 @@ public final class DibujoFondo {
      * @param g contexto grafico
      */
     private static void dibujarBandas(Graphics2D g) {
-        g.setColor(EstiloBrutal.NEGRO);
+        g.setColor(EstiloVisual.NEGRO);
         g.fillRect(0, 0, EstadoJuego.ANCHO, EstadoJuego.TECHO);
         g.fillRect(0, EstadoJuego.PISO, EstadoJuego.ANCHO,
                 EstadoJuego.ALTO - EstadoJuego.PISO);
 
-        EstiloBrutal.franjas(g, 0, EstadoJuego.TECHO - 8, EstadoJuego.ANCHO, 8,
-                EstiloBrutal.AMARILLO);
-        EstiloBrutal.franjas(g, 0, EstadoJuego.PISO, EstadoJuego.ANCHO, 8,
-                EstiloBrutal.AZUL);
+        EstiloVisual.franjas(g, 0, EstadoJuego.TECHO - 8, EstadoJuego.ANCHO, 8,
+                EstiloVisual.GRIS_CLARO);
+        EstiloVisual.franjas(g, 0, EstadoJuego.PISO, EstadoJuego.ANCHO, 8,
+                EstiloVisual.GRIS_CLARO);
 
-        g.setColor(EstiloBrutal.NEGRO);
+        g.setColor(EstiloVisual.NEGRO);
         g.fillRect(0, EstadoJuego.TECHO - 11, EstadoJuego.ANCHO, 3);
         g.fillRect(0, EstadoJuego.PISO + 8, EstadoJuego.ANCHO, 3);
 
@@ -170,7 +167,7 @@ public final class DibujoFondo {
      * @param g contexto grafico
      */
     private static void dibujarRailes(Graphics2D g) {
-        g.setColor(EstiloBrutal.NEGRO);
+        g.setColor(EstiloVisual.NEGRO);
         g.fillRect(0, 0, 7, EstadoJuego.ALTO);
         g.fillRect(EstadoJuego.ANCHO - 7, 0, 7, EstadoJuego.ALTO);
 
@@ -178,11 +175,11 @@ public final class DibujoFondo {
         g.fillRect(7, 0, 2, EstadoJuego.ALTO);
         g.fillRect(EstadoJuego.ANCHO - 9, 0, 2, EstadoJuego.ALTO);
 
-        g.setColor(EstiloBrutal.AMARILLO);
+        g.setColor(EstiloVisual.GRIS);
         for (int y = EstadoJuego.TECHO + 24; y < EstadoJuego.PISO; y += 120) {
             g.fillRect(0, y, 7, 18);
         }
-        g.setColor(EstiloBrutal.AZUL);
+        g.setColor(EstiloVisual.GRIS_CLARO);
         for (int y = EstadoJuego.TECHO + 84; y < EstadoJuego.PISO; y += 120) {
             g.fillRect(EstadoJuego.ANCHO - 7, y, 7, 18);
         }

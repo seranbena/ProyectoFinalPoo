@@ -1,12 +1,8 @@
 package com.gemelosgravedad.modelo.juego;
 
 import com.gemelosgravedad.modelo.datos.Efecto;
-import com.gemelosgravedad.modelo.entidades.Cristal;
-import com.gemelosgravedad.modelo.entidades.Enemigo;
-import com.gemelosgravedad.modelo.entidades.Entidad;
-import com.gemelosgravedad.modelo.entidades.Jugador;
-import com.gemelosgravedad.modelo.entidades.OrbeCambio;
-import com.gemelosgravedad.modelo.entidades.PowerUp;
+import com.gemelosgravedad.modelo.entidades.*;
+
 import java.util.List;
 
 /**
@@ -34,12 +30,12 @@ public class GestorColisiones {
     /**
      * Crea el gestor de colisiones de una partida.
      *
-     * @param jugadorPiso gemelo que camina por el piso
+     * @param jugadorPiso  gemelo que camina por el piso
      * @param jugadorTecho gemelo que cuelga del techo
-     * @param entidades lista de entidades de la partida
-     * @param efectos lista compartida donde se acumulan los efectos
-     * @param marcador marcador de la partida
-     * @param poder control del power-up activo
+     * @param entidades    lista de entidades de la partida
+     * @param efectos      lista compartida donde se acumulan los efectos
+     * @param marcador     marcador de la partida
+     * @param poder        control del power-up activo
      */
     public GestorColisiones(Jugador jugadorPiso, Jugador jugadorTecho,
                             List<Entidad> entidades, List<Efecto> efectos,
@@ -83,7 +79,7 @@ public class GestorColisiones {
      * Suma los puntos de un cristal y lo elimina.
      *
      * @param cristal cristal recogido
-     * @param indice posicion del cristal en la lista
+     * @param indice  posicion del cristal en la lista
      */
     private void recogerCristal(Cristal cristal, int indice) {
         consumir(indice, cristal.getValor(), Efecto.CRISTAL);
@@ -93,7 +89,7 @@ public class GestorColisiones {
      * Activa un power-up y lo elimina.
      *
      * @param powerUp power-up recogido
-     * @param indice posicion del power-up en la lista
+     * @param indice  posicion del power-up en la lista
      */
     private void recogerPowerUp(PowerUp powerUp, int indice) {
         poder.activar(powerUp.getTipo(), jugadorPiso, jugadorTecho);
@@ -104,7 +100,7 @@ public class GestorColisiones {
      * Intercambia los gemelos si ninguno esta colgado, suma los puntos del
      * orbe y lo elimina.
      *
-     * @param orbe orbe recogido
+     * @param orbe   orbe recogido
      * @param indice posicion del orbe en la lista
      */
     private void recogerOrbe(OrbeCambio orbe, int indice) {

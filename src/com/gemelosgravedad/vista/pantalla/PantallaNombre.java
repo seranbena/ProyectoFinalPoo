@@ -2,23 +2,14 @@ package com.gemelosgravedad.vista.pantalla;
 
 import com.gemelosgravedad.modelo.datos.Puntaje;
 import com.gemelosgravedad.vista.componente.BotonEstilo;
-import com.gemelosgravedad.vista.componente.EstiloBrutal;
+import com.gemelosgravedad.vista.componente.EstiloVisual;
 import com.gemelosgravedad.vista.componente.PanelTarjeta;
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
+
+import javax.swing.*;
+import javax.swing.border.LineBorder;
+import java.awt.*;
 import java.awt.event.ActionListener;
 import java.io.Serial;
-import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.BoxLayout;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
-import javax.swing.border.LineBorder;
 
 /**
  * Pide el nombre del jugador o de los dos jugadores antes de comenzar.
@@ -41,34 +32,54 @@ public final class PantallaNombre extends PantallaBase {
     private static final int ANCHO_BOTON = 226;
     private static final int ALTO_BOTON = 50;
 
-    /** Campo donde se escribe el nombre del jugador 1. */
+    /**
+     * Campo donde se escribe el nombre del jugador 1.
+     */
     private final JTextField campoNombre;
 
-    /** Campo donde se escribe el nombre del jugador 2. */
+    /**
+     * Campo donde se escribe el nombre del jugador 2.
+     */
     private final JTextField campoNombre2;
 
-    /** Etiqueta que muestra los errores de validacion. */
+    /**
+     * Etiqueta que muestra los errores de validacion.
+     */
     private final JLabel etiquetaError;
 
-    /** Boton que comienza la partida. */
+    /**
+     * Boton que comienza la partida.
+     */
     private final BotonEstilo botonJugar;
 
-    /** Boton que vuelve al menu principal. */
+    /**
+     * Boton que vuelve al menu principal.
+     */
     private final BotonEstilo botonVolver;
 
-    /** Bloque del segundo jugador, visible solo en el modo cooperativo. */
+    /**
+     * Bloque del segundo jugador, visible solo en el modo cooperativo.
+     */
     private JPanel bloqueJugador2;
 
-    /** Cabecera de la tarjeta, que cambia entre jugador y jugadores. */
+    /**
+     * Cabecera de la tarjeta, que cambia entre jugador y jugadores.
+     */
     private JLabel cabeceraFormulario;
 
-    /** Pista de longitud del primer nombre. */
+    /**
+     * Pista de longitud del primer nombre.
+     */
     private JLabel pista;
 
-    /** Tarjeta del formulario, cuyo alto cambia segun el modo. */
+    /**
+     * Tarjeta del formulario, cuyo alto cambia segun el modo.
+     */
     private PanelTarjeta formulario;
 
-    /** Indica si se estan pidiendo dos nombres. */
+    /**
+     * Indica si se estan pidiendo dos nombres.
+     */
     private boolean dosJugadores;
 
     /**
@@ -79,12 +90,12 @@ public final class PantallaNombre extends PantallaBase {
         campoNombre = new JTextField();
         campoNombre2 = new JTextField();
         etiquetaError = new JLabel(" ");
-        botonJugar = new BotonEstilo("COMENZAR", EstiloBrutal.AMARILLO,
+        botonJugar = new BotonEstilo("COMENZAR", EstiloVisual.NEGRO,
                 ANCHO_BOTON, ALTO_BOTON);
-        botonVolver = new BotonEstilo("VOLVER", EstiloBrutal.AZUL,
+        botonVolver = new BotonEstilo("VOLVER", EstiloVisual.BLANCO_BORDE,
                 ANCHO_BOTON, ALTO_BOTON);
-        montar("", "IDENTIFICACIÓN", "", crearCentro(),
-                "EL RESULTADO SE GUARDA EN EL TOP 3", "");
+        montar("", "", "", crearCentro(),
+                "", "");
         configurarModo(false);
     }
 
@@ -113,17 +124,17 @@ public final class PantallaNombre extends PantallaBase {
      * @return tarjeta del formulario
      */
     private JPanel crearFormulario() {
-        formulario = new PanelTarjeta(EstiloBrutal.BLANCO,
-                EstiloBrutal.AMARILLO);
+        formulario = new PanelTarjeta(EstiloVisual.BLANCO,
+                EstiloVisual.NEGRO);
         formulario.setLayout(new BoxLayout(formulario, BoxLayout.Y_AXIS));
-        formulario.setBorder(BorderFactory.createEmptyBorder(0, 0, 9, 9));
+        formulario.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
         formulario.setPreferredSize(new Dimension(ANCHO_FORMULARIO, ALTO_PANEL));
 
-        cabeceraFormulario = new JLabel("JUGADOR");
+        cabeceraFormulario = new JLabel("Identificaci\u00f3n del jugador");
         cabeceraFormulario.setOpaque(true);
-        cabeceraFormulario.setBackground(EstiloBrutal.NEGRO);
-        cabeceraFormulario.setForeground(EstiloBrutal.AMARILLO);
-        cabeceraFormulario.setFont(EstiloBrutal.titulo(13));
+        cabeceraFormulario.setBackground(EstiloVisual.NEGRO);
+        cabeceraFormulario.setForeground(EstiloVisual.BLANCO);
+        cabeceraFormulario.setFont(EstiloVisual.titulo(13));
         cabeceraFormulario.setBorder(BorderFactory.createEmptyBorder(7, 18, 7, 18));
         cabeceraFormulario.setAlignmentX(Component.LEFT_ALIGNMENT);
         cabeceraFormulario.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
@@ -165,8 +176,8 @@ public final class PantallaNombre extends PantallaBase {
         cuerpo.add(bloqueJugador2);
 
         cuerpo.add(Box.createVerticalStrut(6));
-        etiquetaError.setFont(EstiloBrutal.mono(11));
-        etiquetaError.setForeground(EstiloBrutal.ROJO);
+        etiquetaError.setFont(EstiloVisual.mono(11));
+        etiquetaError.setForeground(EstiloVisual.ROJO);
         etiquetaError.setAlignmentX(Component.LEFT_ALIGNMENT);
         etiquetaError.setMaximumSize(new Dimension(Integer.MAX_VALUE, 20));
         cuerpo.add(etiquetaError);
@@ -191,8 +202,8 @@ public final class PantallaNombre extends PantallaBase {
      */
     private JLabel crearEtiqueta(String texto) {
         JLabel etiqueta = new JLabel(texto);
-        etiqueta.setFont(EstiloBrutal.mono(11));
-        etiqueta.setForeground(EstiloBrutal.GRIS);
+        etiqueta.setFont(EstiloVisual.mono(11));
+        etiqueta.setForeground(EstiloVisual.GRIS);
         etiqueta.setAlignmentX(Component.LEFT_ALIGNMENT);
         return etiqueta;
     }
@@ -203,12 +214,12 @@ public final class PantallaNombre extends PantallaBase {
      * @param campo campo que se quiere configurar
      */
     private void configurarCampo(JTextField campo) {
-        campo.setFont(EstiloBrutal.mono(23));
-        campo.setForeground(EstiloBrutal.NEGRO);
-        campo.setCaretColor(EstiloBrutal.NEGRO);
-        campo.setBackground(EstiloBrutal.AMARILLO);
+        campo.setFont(EstiloVisual.mono(23));
+        campo.setForeground(EstiloVisual.NEGRO);
+        campo.setCaretColor(EstiloVisual.NEGRO);
+        campo.setBackground(EstiloVisual.PAPEL);
         campo.setBorder(BorderFactory.createCompoundBorder(
-                new LineBorder(EstiloBrutal.NEGRO, 4),
+                new LineBorder(EstiloVisual.GRIS_CLARO, 1),
                 BorderFactory.createEmptyBorder(8, 12, 8, 12)));
         campo.setMaximumSize(new Dimension(Integer.MAX_VALUE, ALTO_CAMPO));
         campo.setPreferredSize(new Dimension(ANCHO_CAMPO, ALTO_CAMPO));
@@ -221,8 +232,8 @@ public final class PantallaNombre extends PantallaBase {
      * @param etiqueta pista que se quiere configurar
      */
     private void configurarPista(JLabel etiqueta) {
-        etiqueta.setFont(EstiloBrutal.monoNormal(11));
-        etiqueta.setForeground(EstiloBrutal.GRIS);
+        etiqueta.setFont(EstiloVisual.monoNormal(11));
+        etiqueta.setForeground(EstiloVisual.GRIS);
         etiqueta.setAlignmentX(Component.LEFT_ALIGNMENT);
         etiqueta.setMaximumSize(new Dimension(Integer.MAX_VALUE, 17));
     }
@@ -286,7 +297,7 @@ public final class PantallaNombre extends PantallaBase {
         JTextField destino = campoNombre.getText().isBlank()
                 ? campoNombre
                 : (dosJugadores && campoNombre2.getText().isBlank()
-                        ? campoNombre2 : campoNombre);
+                   ? campoNombre2 : campoNombre);
         destino.requestFocusInWindow();
     }
 

@@ -16,7 +16,9 @@ import java.util.List;
  */
 public final class RegistroPartida {
 
-    /** Numero de resultados que se muestran en la tabla de records. */
+    /**
+     * Numero de resultados que se muestran en la tabla de records.
+     */
     public static final int TAMANO_TOP = 3;
 
     private static final Comparator<Puntaje> ORDEN_TOP = Comparator
@@ -25,6 +27,12 @@ public final class RegistroPartida {
             .reversed();
 
     private final List<Puntaje> partidas = new ArrayList<>();
+
+    /**
+     * Crea un registro de partidas vacio.
+     */
+    public RegistroPartida() {
+    }
 
     /**
      * Agrega una partida al historial si no es nula.

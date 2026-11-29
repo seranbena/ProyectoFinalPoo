@@ -1,14 +1,12 @@
 package com.gemelosgravedad.vista.dibujo;
 
+import com.gemelosgravedad.modelo.datos.TipoPowerUp;
 import com.gemelosgravedad.modelo.juego.EstadoJuego;
 import com.gemelosgravedad.modelo.juego.Marcador;
 import com.gemelosgravedad.modelo.juego.PoderActivo;
-import com.gemelosgravedad.modelo.datos.TipoPowerUp;
-import com.gemelosgravedad.vista.componente.EstiloBrutal;
-import java.awt.BasicStroke;
-import java.awt.Color;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
+import com.gemelosgravedad.vista.componente.EstiloVisual;
+
+import java.awt.*;
 import java.util.Locale;
 
 /**
@@ -41,7 +39,7 @@ public final class DibujoHud {
     /**
      * Pinta la barra superior de datos.
      *
-     * @param g contexto grafico
+     * @param g      contexto grafico
      * @param estado partida de la que se leen los datos
      */
     public static void dibujar(Graphics2D g, EstadoJuego estado) {
@@ -55,25 +53,25 @@ public final class DibujoHud {
         bloqueVidas(g, marcador.getVidas());
         separador(g, 142);
 
-        rotulo(g, "TIEMPO", 162, EstiloBrutal.AMARILLO);
-        g.setFont(EstiloBrutal.titulo(22));
-        g.setColor(EstiloBrutal.AMARILLO);
+        rotulo(g, "TIEMPO", 162, EstiloVisual.GRIS_CLARO);
+        g.setFont(EstiloVisual.titulo(22));
+        g.setColor(EstiloVisual.BLANCO);
         g.drawString(marcador.getTiempoTexto(), 162, Y_DATO);
         separador(g, 302);
 
-        rotulo(g, "PUNTOS", 322, EstiloBrutal.PAPEL);
-        g.setFont(EstiloBrutal.titulo(22));
-        g.setColor(EstiloBrutal.PAPEL);
+        rotulo(g, "PUNTOS", 322, EstiloVisual.GRIS_CLARO);
+        g.setFont(EstiloVisual.titulo(22));
+        g.setColor(EstiloVisual.PAPEL);
         g.drawString(String.valueOf(marcador.getPuntaje()), 322, Y_DATO);
         separador(g, 470);
 
-        rotulo(g, "POWER-UP", 490, EstiloBrutal.CIAN);
+        rotulo(g, "POWER-UP", 490, EstiloVisual.GRIS_CLARO);
         dibujarPoder(g, poder, 490);
         separador(g, 704);
 
-        rotulo(g, "NIVEL", 724, EstiloBrutal.AZUL);
-        g.setFont(EstiloBrutal.titulo(22));
-        g.setColor(EstiloBrutal.BLANCO);
+        rotulo(g, "NIVEL", 724, EstiloVisual.GRIS_CLARO);
+        g.setFont(EstiloVisual.titulo(22));
+        g.setColor(EstiloVisual.BLANCO);
         g.drawString(String.format(Locale.ROOT, "%02d", marcador.getNivel()), 724, Y_DATO);
         separador(g, 806);
 
@@ -82,10 +80,10 @@ public final class DibujoHud {
             nombre = estado.isDosJugadores() ? "EQUIPO" : "JUGADOR";
         }
         rotulo(g, estado.isDosJugadores() ? "EQUIPO" : "JUGADOR", 826,
-                EstiloBrutal.BLANCO);
+                EstiloVisual.GRIS_CLARO);
         g.setFont(nombre.length() > 18
-                ? EstiloBrutal.mono(10) : EstiloBrutal.mono(12));
-        g.setColor(EstiloBrutal.GRIS_CLARO);
+                ? EstiloVisual.mono(10) : EstiloVisual.mono(12));
+        g.setColor(EstiloVisual.GRIS_CLARO);
         int ancho = g.getFontMetrics().stringWidth(nombre);
         g.drawString(nombre, X_NOMBRE - ancho, Y_TEXTO);
     }
@@ -93,19 +91,19 @@ public final class DibujoHud {
     /**
      * Dibuja los cuadros de vida restantes.
      *
-     * @param g contexto grafico
+     * @param g     contexto grafico
      * @param vidas vidas actuales
      */
     private static void bloqueVidas(Graphics2D g, int vidas) {
-        rotulo(g, "VIDAS", X_VIDAS, EstiloBrutal.ROJO);
+        rotulo(g, "VIDAS", X_VIDAS, EstiloVisual.GRIS_CLARO);
         for (int i = 0; i < Marcador.VIDAS_INICIALES; i++) {
             int x = X_VIDAS + i * PASO_VIDAS;
             if (i < vidas) {
-                g.setColor(EstiloBrutal.ROJO);
+                g.setColor(EstiloVisual.BLANCO);
                 g.fillRect(x, Y_VIDAS, TAMANO_VIDA, TAMANO_VIDA);
-                g.setColor(EstiloBrutal.PAPEL);
+                g.setColor(EstiloVisual.GRIS_CLARO);
             } else {
-                g.setColor(EstiloBrutal.CARBON_CLARO);
+                g.setColor(EstiloVisual.CARBON_CLARO);
                 g.fillRect(x, Y_VIDAS, TAMANO_VIDA, TAMANO_VIDA);
                 g.setColor(VIDA_PERDIDA);
             }
@@ -117,19 +115,19 @@ public final class DibujoHud {
     /**
      * Dibuja el power-up activo y sus segundos restantes.
      *
-     * @param g contexto grafico
+     * @param g     contexto grafico
      * @param poder control del power-up
-     * @param x coordenada horizontal del bloque
+     * @param x     coordenada horizontal del bloque
      */
     private static void dibujarPoder(Graphics2D g, PoderActivo poder, int x) {
         TipoPowerUp tipo = poder.getTipo();
         if (tipo == null) {
-            g.setFont(EstiloBrutal.mono(13));
+            g.setFont(EstiloVisual.mono(13));
             g.setColor(PODER_INACTIVO);
             g.drawString("SIN PODER", x, Y_TEXTO);
             return;
         }
-        g.setFont(EstiloBrutal.mono(14));
+        g.setFont(EstiloVisual.mono(14));
         g.setColor(tipo.getColor());
         g.drawString(tipo.name() + " " + poder.getSegundos() + " S", x, Y_TEXTO);
     }
@@ -137,16 +135,16 @@ public final class DibujoHud {
     /**
      * Dibuja el rotulo pequeno de un bloque del HUD.
      *
-     * @param g contexto grafico
+     * @param g     contexto grafico
      * @param texto texto del rotulo
-     * @param x coordenada horizontal
+     * @param x     coordenada horizontal
      * @param color color de la marca superior
      */
     private static void rotulo(Graphics2D g, String texto, int x, Color color) {
         g.setColor(color);
-        g.fillRect(x, 9, 24, 3);
-        g.setColor(EstiloBrutal.GRIS_CLARO);
-        g.setFont(EstiloBrutal.mono(9));
+        g.fillRect(x, 9, 20, 2);
+        g.setColor(EstiloVisual.GRIS_CLARO);
+        g.setFont(EstiloVisual.cuerpo(9));
         g.drawString(texto, x, 21);
     }
 

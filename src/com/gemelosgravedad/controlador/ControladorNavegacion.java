@@ -4,7 +4,8 @@ import com.gemelosgravedad.modelo.datos.Puntaje;
 import com.gemelosgravedad.modelo.datos.RegistroPartida;
 import com.gemelosgravedad.recursos.GestorSonidos;
 import com.gemelosgravedad.vista.VentanaPrincipal;
-import javax.swing.SwingUtilities;
+
+import javax.swing.*;
 
 /**
  * Controla el cambio de pantallas y conecta los botones con el juego.
@@ -104,6 +105,7 @@ public final class ControladorNavegacion {
         ventana.getPantallaGameOver().alReiniciar(
                 e -> empezarPartida(nombreActual, dosJugadores));
         ventana.getPantallaGameOver().alMenu(e -> ventana.mostrarBienvenida());
+        ventana.getPantallaGameOver().alTop3(e -> abrirTop3());
     }
 
     /**
@@ -162,7 +164,7 @@ public final class ControladorNavegacion {
     /**
      * Muestra el panel de juego y arranca una partida.
      *
-     * @param nombre nombre individual o combinado del equipo
+     * @param nombre       nombre individual o combinado del equipo
      * @param dosJugadores {@code true} para el modo cooperativo
      */
     private void empezarPartida(String nombre, boolean dosJugadores) {
@@ -193,8 +195,8 @@ public final class ControladorNavegacion {
      * <p>El archivo se escribe en un hilo virtual para no bloquear el EDT; la
      * pantalla se actualiza en el hilo de eventos de Swing.</p>
      *
-     * @param nombre nombre individual o combinado del equipo
-     * @param puntos puntaje final
+     * @param nombre   nombre individual o combinado del equipo
+     * @param puntos   puntaje final
      * @param segundos tiempo sobrevivido
      */
     public void mostrarGameOver(String nombre, int puntos, int segundos) {

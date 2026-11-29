@@ -1,10 +1,11 @@
 package com.gemelosgravedad.controlador;
 
 import com.gemelosgravedad.modelo.datos.Efecto;
-import com.gemelosgravedad.modelo.juego.EstadoJuego;
 import com.gemelosgravedad.modelo.entidades.Jugador;
+import com.gemelosgravedad.modelo.juego.EstadoJuego;
 import com.gemelosgravedad.recursos.GestorSonidos;
 import com.gemelosgravedad.vista.PanelJuego;
+
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
@@ -39,7 +40,7 @@ public final class ControladorJuego implements KeyListener {
     /**
      * Crea el controlador de una partida.
      *
-     * @param panel panel donde se dibuja el juego
+     * @param panel      panel donde se dibuja el juego
      * @param navegacion controlador que cambia entre pantallas
      */
     public ControladorJuego(PanelJuego panel, ControladorNavegacion navegacion) {
@@ -65,7 +66,7 @@ public final class ControladorJuego implements KeyListener {
     /**
      * Prepara una partida nueva y arranca sus hilos y temporizadores.
      *
-     * @param nombre nombre individual o combinado del equipo
+     * @param nombre       nombre individual o combinado del equipo
      * @param dosJugadores {@code true} para el modo cooperativo
      */
     public void iniciarPartida(String nombre, boolean dosJugadores) {

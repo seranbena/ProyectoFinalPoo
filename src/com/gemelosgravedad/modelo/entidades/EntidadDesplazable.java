@@ -14,7 +14,9 @@ package com.gemelosgravedad.modelo.entidades;
 public abstract sealed class EntidadDesplazable extends Entidad
         permits Cristal, Enemigo, ObjetoFlotante {
 
-    /** Margen por defecto que se deja antes de desactivar una entidad. */
+    /**
+     * Margen por defecto que se deja antes de desactivar una entidad.
+     */
     private static final int MARGEN_SALIDA_POR_DEFECTO = 30;
 
     private final int margenSalida;
@@ -24,10 +26,10 @@ public abstract sealed class EntidadDesplazable extends Entidad
     /**
      * Crea una entidad desplazable con el margen de salida por defecto.
      *
-     * @param x coordenada horizontal inicial
-     * @param y coordenada vertical inicial
-     * @param ancho ancho del rectangulo de colision
-     * @param alto alto del rectangulo de colision
+     * @param x         coordenada horizontal inicial
+     * @param y         coordenada vertical inicial
+     * @param ancho     ancho del rectangulo de colision
+     * @param alto      alto del rectangulo de colision
      * @param velocidad pixeles que avanza por paso de simulacion
      */
     protected EntidadDesplazable(int x, int y, int ancho, int alto, double velocidad) {
@@ -37,11 +39,11 @@ public abstract sealed class EntidadDesplazable extends Entidad
     /**
      * Crea una entidad desplazable con un margen de salida personalizado.
      *
-     * @param x coordenada horizontal inicial
-     * @param y coordenada vertical inicial
-     * @param ancho ancho del rectangulo de colision
-     * @param alto alto del rectangulo de colision
-     * @param velocidad pixeles que avanza por paso de simulacion
+     * @param x            coordenada horizontal inicial
+     * @param y            coordenada vertical inicial
+     * @param ancho        ancho del rectangulo de colision
+     * @param alto         alto del rectangulo de colision
+     * @param velocidad    pixeles que avanza por paso de simulacion
      * @param margenSalida distancia adicional que se conserva antes de desactivar
      */
     protected EntidadDesplazable(int x, int y, int ancho, int alto,

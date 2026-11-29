@@ -1,31 +1,12 @@
 package com.gemelosgravedad.vista.pantalla;
 
 import com.gemelosgravedad.recursos.GestorRecursos;
-import com.gemelosgravedad.vista.componente.BarraBrutal;
-import com.gemelosgravedad.vista.componente.BotonEstilo;
-import com.gemelosgravedad.vista.componente.EstiloBrutal;
-import com.gemelosgravedad.vista.componente.TextoDuro;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Image;
-import java.awt.Insets;
+import com.gemelosgravedad.vista.componente.*;
+
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionListener;
 import java.io.Serial;
-import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.BoxLayout;
-import javax.swing.ImageIcon;
-import javax.swing.JComponent;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.SwingConstants;
 
 /**
  * Pantalla de bienvenida: cartel negro y menu de cuatro acciones.
@@ -39,8 +20,8 @@ public final class PantallaBienvenida extends PantallaBase {
     private static final long serialVersionUID = 1L;
 
     private static final String RUTA_LOGO = "imagenes/logo_uam.png";
-    private static final String MATERIA = "PROGRAMACIÓN ORIENTADA A OBJETOS";
-    private static final String INTEGRANTES = "INTEGRANTES: Sergio Andres Naranjo Benavides";
+    private static final String MATERIA = "Programación Orientada a Objetos";
+    private static final String INTEGRANTES = "Sergio Andrés Naranjo Benavides";
     private static final int ANCHO_POSTER = 500;
     private static final int ALTO_POSTER = 404;
     private static final int ANCHO_MENU = 348;
@@ -49,16 +30,24 @@ public final class PantallaBienvenida extends PantallaBase {
     private static final int ALTO_LOGO = 34;
     private static final int ANCHO_LOGO_MAXIMO = 140;
 
-    /** Boton que inicia el flujo de nueva partida. */
+    /**
+     * Boton que inicia el flujo de nueva partida.
+     */
     private final BotonEstilo botonJugar;
 
-    /** Boton que abre el manual de operaciones. */
+    /**
+     * Boton que abre el manual de operaciones.
+     */
     private final BotonEstilo botonInstrucciones;
 
-    /** Boton que abre la tabla de records. */
+    /**
+     * Boton que abre la tabla de records.
+     */
     private final BotonEstilo botonTop3;
 
-    /** Boton que cierra la aplicacion. */
+    /**
+     * Boton que cierra la aplicacion.
+     */
     private final BotonEstilo botonSalir;
 
     /**
@@ -66,16 +55,16 @@ public final class PantallaBienvenida extends PantallaBase {
      */
     public PantallaBienvenida() {
         super();
-        botonJugar = new BotonEstilo("JUGAR", EstiloBrutal.AMARILLO,
+        botonJugar = new BotonEstilo("JUGAR", EstiloVisual.NEGRO,
                 ANCHO_BOTON, ALTO_BOTON);
-        botonInstrucciones = new BotonEstilo("INSTRUCCIONES", EstiloBrutal.CIAN,
+        botonInstrucciones = new BotonEstilo("INSTRUCCIONES", EstiloVisual.BLANCO_BORDE,
                 ANCHO_BOTON, ALTO_BOTON);
-        botonTop3 = new BotonEstilo("TOP 3", EstiloBrutal.BLANCO,
+        botonTop3 = new BotonEstilo("TOP 3", EstiloVisual.BLANCO_BORDE,
                 ANCHO_BOTON, ALTO_BOTON);
-        botonSalir = new BotonEstilo("SALIR", EstiloBrutal.ROJO,
+        botonSalir = new BotonEstilo("SALIR", EstiloVisual.BLANCO_BORDE,
                 ANCHO_BOTON, ALTO_BOTON);
-        montar("", "BIENVENIDO", MATERIA, crearCentro(), INTEGRANTES,
-                "1 O 2 JUGADORES // TECLADO O MANDO");
+        montar("", "", MATERIA, crearCentro(), INTEGRANTES,
+                "1 o 2 jugadores · Teclado o mando");
     }
 
     /**
@@ -119,48 +108,49 @@ public final class PantallaBienvenida extends PantallaBase {
         poster.add(filaSellos);
         poster.add(Box.createVerticalStrut(16));
 
-        TextoDuro titulo = new TextoDuro("GEMELOS", EstiloBrutal.titulo(58),
-                EstiloBrutal.PAPEL, EstiloBrutal.AZUL, 6);
+        Texto titulo = new Texto("BESSONS", EstiloVisual.titulo(56),
+                EstiloVisual.BLANCO);
         titulo.setAlineacion(SwingConstants.LEFT);
         titulo.setAlignmentX(Component.LEFT_ALIGNMENT);
         poster.add(titulo);
 
-        TextoDuro subtitulo = new TextoDuro("DE GRAVEDAD", EstiloBrutal.titulo(42),
-                EstiloBrutal.AMARILLO, EstiloBrutal.ROJO, 5);
+        Texto subtitulo = new Texto("DE GRAVETAT", EstiloVisual.titulo(40),
+                EstiloVisual.GRIS_CLARO);
         subtitulo.setAlineacion(SwingConstants.LEFT);
         subtitulo.setAlignmentX(Component.LEFT_ALIGNMENT);
         poster.add(subtitulo);
-        poster.add(Box.createVerticalStrut(12));
+        poster.add(Box.createVerticalStrut(14));
 
         JPanel linea = new JPanel();
-        linea.setBackground(EstiloBrutal.PAPEL);
-        linea.setMaximumSize(new Dimension(Integer.MAX_VALUE, 5));
-        linea.setPreferredSize(new Dimension(400, 5));
+        linea.setBackground(EstiloVisual.CARBON_CLARO);
+        linea.setMaximumSize(new Dimension(Integer.MAX_VALUE, 1));
+        linea.setPreferredSize(new Dimension(400, 1));
         linea.setAlignmentX(Component.LEFT_ALIGNMENT);
         poster.add(linea);
         poster.add(Box.createVerticalStrut(14));
 
-        JLabel lema = new JLabel("DOS GEMELOS. UNA SOGA. UNA GRAVEDAD.");
-        lema.setFont(EstiloBrutal.mono(15));
-        lema.setForeground(EstiloBrutal.PAPEL);
+        JLabel lema = new JLabel("Dos gemelos. Una soga. Una gravedad.");
+        lema.setFont(EstiloVisual.cuerpo(15));
+        lema.setForeground(EstiloVisual.GRIS_CLARO);
         lema.setAlignmentX(Component.LEFT_ALIGNMENT);
         lema.setMaximumSize(new Dimension(Integer.MAX_VALUE, 24));
         poster.add(lema);
         poster.add(Box.createVerticalGlue());
 
-        JPanel leyenda = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        JPanel leyenda = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         leyenda.setOpaque(false);
         leyenda.setAlignmentX(Component.LEFT_ALIGNMENT);
-        leyenda.add(crearCuadrado(EstiloBrutal.AZUL));
-        leyenda.add(crearMini("GEMELO 01"));
-        leyenda.add(crearCuadrado(EstiloBrutal.AMARILLO));
-        leyenda.add(crearMini("GEMELO 02"));
+        leyenda.add(crearCuadrado(EstiloVisual.BLANCO));
+        leyenda.add(crearMini("Gemelo 01"));
+        leyenda.add(Box.createHorizontalStrut(8));
+        leyenda.add(crearCuadrado(EstiloVisual.GRIS_CLARO));
+        leyenda.add(crearMini("Gemelo 02"));
         poster.add(leyenda);
         return poster;
     }
 
     /**
-     * Crea el panel base del cartel con su marco amarillo y negro.
+     * Crea el panel base del cartel con esquinas redondeadas sin sombra.
      *
      * @return panel del cartel sin contenido
      */
@@ -170,17 +160,8 @@ public final class PantallaBienvenida extends PantallaBase {
             protected void paintComponent(Graphics g) {
                 Graphics2D g2 = (Graphics2D) g.create();
                 try {
-                    int ancho = getWidth() - 10;
-                    int alto = getHeight() - 10;
-                    g2.setColor(EstiloBrutal.AMARILLO);
-                    g2.fillRect(10, 10, ancho, alto);
-                    g2.setColor(EstiloBrutal.NEGRO);
-                    g2.fillRect(0, 0, ancho, alto);
-                    g2.setColor(EstiloBrutal.AMARILLO);
-                    g2.fillRect(ancho - 8, 0, 8, alto);
-                    g2.setColor(EstiloBrutal.NEGRO);
-                    g2.setStroke(new java.awt.BasicStroke(5f));
-                    g2.drawRect(2, 2, ancho - 4, alto - 4);
+                    EstiloVisual.panel(g2, 0, 0, getWidth(), getHeight(),
+                            EstiloVisual.NEGRO);
                 } finally {
                     g2.dispose();
                 }
@@ -223,9 +204,9 @@ public final class PantallaBienvenida extends PantallaBase {
                 Image.SCALE_SMOOTH);
         JLabel logo = new JLabel(new ImageIcon(escalada));
         logo.setOpaque(true);
-        logo.setBackground(EstiloBrutal.NEGRO);
+        logo.setBackground(EstiloVisual.NEGRO);
         logo.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(EstiloBrutal.NEGRO, 2),
+                BorderFactory.createLineBorder(EstiloVisual.NEGRO, 2),
                 BorderFactory.createEmptyBorder(2, 6, 2, 6)));
         logo.setToolTipText("Universidad Autónoma de Manizales");
         return logo;
@@ -237,23 +218,35 @@ public final class PantallaBienvenida extends PantallaBase {
      * @return etiqueta con las siglas de la universidad
      */
     private JComponent chipUam() {
-        return BarraBrutal.chip("UAM", EstiloBrutal.PAPEL, EstiloBrutal.NEGRO);
+        return BarraNavegacion.chip("UAM", EstiloVisual.PAPEL, EstiloVisual.NEGRO);
     }
 
     /**
-     * Crea un cuadrado de color para la leyenda.
+     * Crea un punto circular de color para la leyenda.
      *
-     * @param color color del cuadrado
-     * @return panel cuadrado
+     * @param color color del indicador
+     * @return panel indicador
      */
     private JPanel crearCuadrado(Color color) {
-        JPanel cuadrado = new JPanel();
-        cuadrado.setBackground(color);
-        cuadrado.setPreferredSize(new Dimension(13, 13));
-        cuadrado.setMinimumSize(new Dimension(13, 13));
-        cuadrado.setMaximumSize(new Dimension(13, 13));
-        cuadrado.setBorder(BorderFactory.createLineBorder(EstiloBrutal.PAPEL, 2));
-        return cuadrado;
+        JPanel punto = new JPanel() {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                try {
+                    g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                            RenderingHints.VALUE_ANTIALIAS_ON);
+                    g2.setColor(color);
+                    g2.fillOval(1, 1, getWidth() - 2, getHeight() - 2);
+                } finally {
+                    g2.dispose();
+                }
+            }
+        };
+        punto.setOpaque(false);
+        punto.setPreferredSize(new Dimension(10, 10));
+        punto.setMinimumSize(new Dimension(10, 10));
+        punto.setMaximumSize(new Dimension(10, 10));
+        return punto;
     }
 
     /**
@@ -264,8 +257,8 @@ public final class PantallaBienvenida extends PantallaBase {
      */
     private JLabel crearMini(String texto) {
         JLabel mini = new JLabel(texto);
-        mini.setFont(EstiloBrutal.mono(10));
-        mini.setForeground(EstiloBrutal.GRIS_CLARO);
+        mini.setFont(EstiloVisual.cuerpo(12));
+        mini.setForeground(EstiloVisual.GRIS_CLARO);
         return mini;
     }
 

@@ -3,10 +3,8 @@ package com.gemelosgravedad.modelo.entidades;
 import com.gemelosgravedad.modelo.datos.TipoPowerUp;
 import com.gemelosgravedad.modelo.juego.PoderActivo;
 import com.gemelosgravedad.recursos.GestorRecursos;
-import java.awt.Color;
-import java.awt.Font;
-import java.awt.Graphics2D;
-import java.awt.Image;
+
+import java.awt.*;
 
 /**
  * Power-up que se recoge y activa un efecto temporal en los dos gemelos.
@@ -33,9 +31,9 @@ public final class PowerUp extends ObjetoFlotante {
     /**
      * Crea un power-up del tipo indicado.
      *
-     * @param x coordenada horizontal inicial
-     * @param y coordenada vertical central de la oscilacion
-     * @param tipo tipo de power-up
+     * @param x         coordenada horizontal inicial
+     * @param y         coordenada vertical central de la oscilacion
+     * @param tipo      tipo de power-up
      * @param velocidad velocidad de avance horizontal
      */
     public PowerUp(int x, int y, TipoPowerUp tipo, double velocidad) {

@@ -2,7 +2,8 @@ package com.gemelosgravedad.modelo.datos;
 
 import com.gemelosgravedad.modelo.entidades.PowerUp;
 import com.gemelosgravedad.modelo.juego.PoderActivo;
-import java.awt.Color;
+
+import java.awt.*;
 
 /**
  * Tipos de power-up disponibles en la partida.
@@ -16,10 +17,14 @@ import java.awt.Color;
  */
 public enum TipoPowerUp {
 
-    /** Escudo temporal que absorbe un golpe. */
+    /**
+     * Escudo temporal que absorbe un golpe.
+     */
     ESCUDO(8, "sprites/powerup_escudo.png", "E", new Color(0, 209, 209)),
 
-    /** Turbo temporal que destruye enemigos y aumenta el tamano. */
+    /**
+     * Turbo temporal que destruye enemigos y aumenta el tamano.
+     */
     TURBO(7, "sprites/powerup_turbo.png", "T", new Color(255, 116, 20));
 
     private final int duracionSegundos;

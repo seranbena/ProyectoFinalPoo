@@ -1,13 +1,9 @@
 package com.gemelosgravedad.controlador;
 
-import com.gemelosgravedad.modelo.entidades.Cristal;
-import com.gemelosgravedad.modelo.entidades.EnemigoCaminante;
-import com.gemelosgravedad.modelo.entidades.EnemigoTecho;
-import com.gemelosgravedad.modelo.entidades.EnemigoVolador;
-import com.gemelosgravedad.modelo.juego.EstadoJuego;
-import com.gemelosgravedad.modelo.entidades.OrbeCambio;
-import com.gemelosgravedad.modelo.entidades.PowerUp;
 import com.gemelosgravedad.modelo.datos.TipoPowerUp;
+import com.gemelosgravedad.modelo.entidades.*;
+import com.gemelosgravedad.modelo.juego.EstadoJuego;
+
 import java.util.random.RandomGenerator;
 
 /**

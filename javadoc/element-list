@@ -1,0 +1,12 @@
+com.gemelosgravedad.app
+com.gemelosgravedad.controlador
+com.gemelosgravedad.modelo.datos
+com.gemelosgravedad.modelo.entidades
+com.gemelosgravedad.modelo.interfaces
+com.gemelosgravedad.modelo.juego
+com.gemelosgravedad.recursos
+com.gemelosgravedad.util
+com.gemelosgravedad.vista
+com.gemelosgravedad.vista.componente
+com.gemelosgravedad.vista.dibujo
+com.gemelosgravedad.vista.pantalla

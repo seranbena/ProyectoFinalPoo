@@ -2,8 +2,8 @@ package com.gemelosgravedad.modelo.entidades;
 
 import com.gemelosgravedad.modelo.juego.GestorColisiones;
 import com.gemelosgravedad.recursos.GestorRecursos;
-import java.awt.Color;
-import java.awt.Graphics2D;
+
+import java.awt.*;
 
 /**
  * Cristal coleccionable que suma puntos al jugador.
@@ -17,7 +17,9 @@ import java.awt.Graphics2D;
  */
 public final class Cristal extends EntidadDesplazable {
 
-    /** Puntos que otorga cada cristal. */
+    /**
+     * Puntos que otorga cada cristal.
+     */
     public static final int VALOR = 25;
 
     private static final Color BRILLO = new Color(0, 209, 209, 55);
@@ -32,8 +34,8 @@ public final class Cristal extends EntidadDesplazable {
     /**
      * Crea un cristal en la posicion indicada.
      *
-     * @param x coordenada horizontal inicial
-     * @param y coordenada vertical inicial
+     * @param x         coordenada horizontal inicial
+     * @param y         coordenada vertical inicial
      * @param velocidad velocidad de avance horizontal
      */
     public Cristal(int x, int y, double velocidad) {

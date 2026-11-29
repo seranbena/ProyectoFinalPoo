@@ -1,21 +1,13 @@
 package com.gemelosgravedad.vista.pantalla;
 
 import com.gemelosgravedad.vista.componente.BotonEstilo;
-import com.gemelosgravedad.vista.componente.EstiloBrutal;
+import com.gemelosgravedad.vista.componente.EstiloVisual;
 import com.gemelosgravedad.vista.componente.PanelTarjeta;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
+
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionListener;
 import java.io.Serial;
-import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.BoxLayout;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
 
 /**
  * Pantalla donde se elige entre un jugador y dos jugadores cooperativos.
@@ -34,13 +26,19 @@ public final class PantallaModo extends PantallaBase {
     private static final int ANCHO_BOTON = 320;
     private static final int ALTO_BOTON = 56;
 
-    /** Boton que inicia una partida de un jugador. */
+    /**
+     * Boton que inicia una partida de un jugador.
+     */
     private final BotonEstilo botonUnJugador;
 
-    /** Boton que inicia una partida cooperativa. */
+    /**
+     * Boton que inicia una partida cooperativa.
+     */
     private final BotonEstilo botonDosJugadores;
 
-    /** Boton que vuelve al menu principal. */
+    /**
+     * Boton que vuelve al menu principal.
+     */
     private final BotonEstilo botonVolver;
 
     /**
@@ -48,14 +46,14 @@ public final class PantallaModo extends PantallaBase {
      */
     public PantallaModo() {
         super();
-        botonUnJugador = new BotonEstilo("1 JUGADOR", EstiloBrutal.AMARILLO,
+        botonUnJugador = new BotonEstilo("1 JUGADOR", EstiloVisual.NEGRO,
                 ANCHO_BOTON, ALTO_BOTON);
-        botonDosJugadores = new BotonEstilo("2 JUGADORES", EstiloBrutal.CIAN,
+        botonDosJugadores = new BotonEstilo("2 JUGADORES", EstiloVisual.BLANCO_BORDE,
                 ANCHO_BOTON, ALTO_BOTON);
-        botonVolver = new BotonEstilo("VOLVER", EstiloBrutal.AZUL,
+        botonVolver = new BotonEstilo("VOLVER", EstiloVisual.BLANCO_BORDE,
                 ANCHO_BOTON, ALTO_BOTON);
-        montar("", "MODO DE JUEGO", "", crearCentro(), "",
-                "VIDAS, PUNTOS Y POWER-UPS COMPARTIDOS");
+        montar("", "", "", crearCentro(), "",
+                "");
     }
 
     /**
@@ -83,20 +81,20 @@ public final class PantallaModo extends PantallaBase {
      * @return tarjeta de seleccion
      */
     private JPanel crearTarjeta() {
-        PanelTarjeta tarjeta = new PanelTarjeta(EstiloBrutal.BLANCO,
-                EstiloBrutal.AMARILLO);
+        PanelTarjeta tarjeta = new PanelTarjeta(EstiloVisual.BLANCO,
+                EstiloVisual.NEGRO);
         tarjeta.setLayout(new BoxLayout(tarjeta, BoxLayout.Y_AXIS));
-        tarjeta.setBorder(BorderFactory.createEmptyBorder(0, 0, 9, 9));
+        tarjeta.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
         tarjeta.setPreferredSize(new Dimension(ANCHO_TARJETA, ALTO_TARJETA));
 
-        JLabel cabecera = new JLabel("ELIGE CÓMO JUGAR");
+        JLabel cabecera = new JLabel("Elige cómo jugar");
         cabecera.setOpaque(true);
-        cabecera.setBackground(EstiloBrutal.NEGRO);
-        cabecera.setForeground(EstiloBrutal.AMARILLO);
-        cabecera.setFont(EstiloBrutal.titulo(13));
-        cabecera.setBorder(BorderFactory.createEmptyBorder(7, 18, 7, 18));
+        cabecera.setBackground(EstiloVisual.NEGRO);
+        cabecera.setForeground(EstiloVisual.BLANCO);
+        cabecera.setFont(EstiloVisual.titulo(14));
+        cabecera.setBorder(BorderFactory.createEmptyBorder(9, 18, 9, 18));
         cabecera.setAlignmentX(Component.LEFT_ALIGNMENT);
-        cabecera.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
+        cabecera.setMaximumSize(new Dimension(Integer.MAX_VALUE, 36));
         tarjeta.add(cabecera);
 
         JPanel cuerpo = new JPanel();
@@ -105,18 +103,15 @@ public final class PantallaModo extends PantallaBase {
         cuerpo.setBorder(BorderFactory.createEmptyBorder(20, 34, 24, 40));
         cuerpo.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        cuerpo.add(crearFila("01 // 1 JUGADOR",
-                "CONTROLAS A LOS DOS GEMELOS CON LAS MISMAS TECLAS.",
-                EstiloBrutal.AZUL));
+        cuerpo.add(crearFila("01 · 1 Jugador",
+                "Controlas a los dos gemelos con las mismas teclas.",
+                EstiloVisual.BLANCO));
         cuerpo.add(Box.createVerticalStrut(12));
-        cuerpo.add(crearFila("02 // 2 JUGADORES",
-                "P1: GEMELO AZUL (PISO) // P2: GEMELO AMARILLO (TECHO).",
-                EstiloBrutal.CIAN));
-        cuerpo.add(Box.createVerticalStrut(12));
-        cuerpo.add(crearFila("03 // COOPERATIVO",
-                "LA SOGA LOS MANTIENE JUNTOS Y EL RESULTADO ES DEL EQUIPO.",
-                EstiloBrutal.AMARILLO));
+        cuerpo.add(crearFila("02 · 2 Jugadores",
+                "P1: Gemelo azul (piso) · P2: Gemelo amarillo (techo).",
+                EstiloVisual.PAPEL));
         cuerpo.add(Box.createVerticalStrut(20));
+
 
         JPanel filaModos = new JPanel(new FlowLayout(FlowLayout.LEFT, 14, 0));
         filaModos.setOpaque(false);
@@ -126,7 +121,7 @@ public final class PantallaModo extends PantallaBase {
         cuerpo.add(filaModos);
         cuerpo.add(Box.createVerticalStrut(12));
 
-        JPanel filaVolver = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        JPanel filaVolver = new JPanel(new FlowLayout(FlowLayout.LEFT, 14, 0));
         filaVolver.setOpaque(false);
         filaVolver.setAlignmentX(Component.LEFT_ALIGNMENT);
         filaVolver.add(botonVolver);
@@ -139,9 +134,9 @@ public final class PantallaModo extends PantallaBase {
     /**
      * Crea una fila con un rotulo y una explicacion breve.
      *
-     * @param titulo texto del rotulo
+     * @param titulo  texto del rotulo
      * @param detalle explicacion del modo
-     * @param acento color del rotulo
+     * @param acento  color del rotulo
      * @return panel de la fila
      */
     private JPanel crearFila(String titulo, String detalle, Color acento) {
@@ -153,17 +148,17 @@ public final class PantallaModo extends PantallaBase {
 
         JLabel rotulo = new JLabel(titulo);
         rotulo.setOpaque(true);
-        rotulo.setBackground(EstiloBrutal.NEGRO);
+        rotulo.setBackground(EstiloVisual.CARBON_CLARO);
         rotulo.setForeground(acento);
-        rotulo.setFont(EstiloBrutal.titulo(11));
+        rotulo.setFont(EstiloVisual.cuerpo(11));
         rotulo.setBorder(BorderFactory.createEmptyBorder(3, 8, 3, 8));
         rotulo.setAlignmentX(Component.LEFT_ALIGNMENT);
         fila.add(rotulo);
         fila.add(Box.createVerticalStrut(3));
 
         JLabel texto = new JLabel(detalle);
-        texto.setFont(EstiloBrutal.monoNormal(11));
-        texto.setForeground(EstiloBrutal.NEGRO);
+        texto.setFont(EstiloVisual.cuerpo(11));
+        texto.setForeground(EstiloVisual.GRIS);
         texto.setAlignmentX(Component.LEFT_ALIGNMENT);
         fila.add(texto);
         return fila;

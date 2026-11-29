@@ -3,10 +3,8 @@ package com.gemelosgravedad.modelo.entidades;
 import com.gemelosgravedad.modelo.datos.Plataforma;
 import com.gemelosgravedad.modelo.juego.EstadoJuego;
 import com.gemelosgravedad.recursos.GestorRecursos;
-import java.awt.BasicStroke;
-import java.awt.Color;
-import java.awt.Graphics2D;
-import java.awt.Image;
+
+import java.awt.*;
 import java.util.List;
 
 /**
@@ -22,16 +20,24 @@ import java.util.List;
  */
 public final class Jugador extends Entidad {
 
-    /** Ancho del gemelo en estado normal. */
+    /**
+     * Ancho del gemelo en estado normal.
+     */
     public static final int ANCHO_NORMAL = 54;
 
-    /** Alto del gemelo en estado normal. */
+    /**
+     * Alto del gemelo en estado normal.
+     */
     public static final int ALTO_NORMAL = 60;
 
-    /** Ancho del gemelo durante el turbo. */
+    /**
+     * Ancho del gemelo durante el turbo.
+     */
     public static final int ANCHO_TURBO = 76;
 
-    /** Alto del gemelo durante el turbo. */
+    /**
+     * Alto del gemelo durante el turbo.
+     */
     public static final int ALTO_TURBO = 84;
 
     private static final double GRAVEDAD = 0.65;
@@ -79,11 +85,11 @@ public final class Jugador extends Entidad {
     /**
      * Crea un gemelo con su gravedad, color y animacion.
      *
-     * @param x coordenada horizontal inicial
-     * @param y coordenada vertical inicial
+     * @param x               coordenada horizontal inicial
+     * @param y               coordenada vertical inicial
      * @param sentidoGravedad {@code 1} para el piso, {@code -1} para el techo
-     * @param color color base del gemelo
-     * @param carpeta carpeta de sprites dentro de {@code resources}
+     * @param color           color base del gemelo
+     * @param carpeta         carpeta de sprites dentro de {@code resources}
      */
     public Jugador(int x, int y, int sentidoGravedad, Color color, String carpeta) {
         super(x, y, ANCHO_NORMAL, ALTO_NORMAL);
@@ -164,8 +170,8 @@ public final class Jugador extends Entidad {
      * con gravedad normal.
      *
      * @param plataformas plataformas de la partida
-     * @param anteriorY posicion vertical antes de aplicar la gravedad
-     * @param nuevoY posicion vertical despues de aplicar la gravedad
+     * @param anteriorY   posicion vertical antes de aplicar la gravedad
+     * @param nuevoY      posicion vertical despues de aplicar la gravedad
      * @return borde superior de apoyo o {@link Integer#MAX_VALUE} si no hay
      */
     private int buscarApoyoSuperior(List<Plataforma> plataformas, int anteriorY, int nuevoY) {
@@ -184,8 +190,8 @@ public final class Jugador extends Entidad {
      * gravedad invertida.
      *
      * @param plataformas plataformas de la partida
-     * @param anteriorY posicion vertical antes de aplicar la gravedad
-     * @param nuevoY posicion vertical despues de aplicar la gravedad
+     * @param anteriorY   posicion vertical antes de aplicar la gravedad
+     * @param nuevoY      posicion vertical despues de aplicar la gravedad
      * @return borde inferior de apoyo o {@link Integer#MIN_VALUE} si no hay
      */
     private int buscarApoyoInferior(List<Plataforma> plataformas, int anteriorY, int nuevoY) {
@@ -202,7 +208,7 @@ public final class Jugador extends Entidad {
     /**
      * Mueve el gemelo horizontalmente dentro de los limites de la pantalla.
      *
-     * @param direccion desplazamiento horizontal solicitado
+     * @param direccion     desplazamiento horizontal solicitado
      * @param anchoPantalla ancho visible de la partida
      */
     public void mover(int direccion, int anchoPantalla) {
@@ -238,7 +244,7 @@ public final class Jugador extends Entidad {
      * Cambia el tamano del gemelo por el power-up turbo, manteniendo el apoyo.
      *
      * @param nuevoAncho nuevo ancho en pixeles
-     * @param nuevoAlto nuevo alto en pixeles
+     * @param nuevoAlto  nuevo alto en pixeles
      */
     public void cambiarTamano(int nuevoAncho, int nuevoAlto) {
         if (colgando) {
@@ -395,11 +401,11 @@ public final class Jugador extends Entidad {
     /**
      * Dibuja un marco doble alrededor del gemelo.
      *
-     * @param g contexto grafico
-     * @param margen separacion respecto al rectangulo del gemelo
+     * @param g             contexto grafico
+     * @param margen        separacion respecto al rectangulo del gemelo
      * @param grosorExterno grosor del borde negro exterior
-     * @param colorInterno color del borde interior
-     * @param trazoInterno trazo del borde interior
+     * @param colorInterno  color del borde interior
+     * @param trazoInterno  trazo del borde interior
      */
     private void dibujarMarco(Graphics2D g, int margen, BasicStroke trazoExterno,
                               Color colorInterno, BasicStroke trazoInterno) {
@@ -420,7 +426,7 @@ public final class Jugador extends Entidad {
     /**
      * Dibuja el aura de un power-up activo.
      *
-     * @param g contexto grafico
+     * @param g         contexto grafico
      * @param colorAura color del aura
      */
     private void dibujarAura(Graphics2D g, Color colorAura) {
@@ -437,7 +443,7 @@ public final class Jugador extends Entidad {
     /**
      * Dibuja una figura geometrica de respaldo cuando no hay sprites.
      *
-     * @param g contexto grafico
+     * @param g         contexto grafico
      * @param colorBase color principal del gemelo
      */
     private void dibujarRespaldo(Graphics2D g, Color colorBase) {
@@ -529,14 +535,14 @@ public final class Jugador extends Entidad {
     /**
      * Instantanea inmutable del estado que se intercambia entre gemelos.
      *
-     * @param x coordenada horizontal
-     * @param y coordenada vertical
+     * @param x               coordenada horizontal
+     * @param y               coordenada vertical
      * @param sentidoGravedad sentido de la gravedad
-     * @param velocidadY velocidad vertical
-     * @param enSuelo estado de apoyo
-     * @param colgando estado de la soga
-     * @param ultimoX ultimo punto seguro horizontal
-     * @param ultimoY ultimo punto seguro vertical
+     * @param velocidadY      velocidad vertical
+     * @param enSuelo         estado de apoyo
+     * @param colgando        estado de la soga
+     * @param ultimoX         ultimo punto seguro horizontal
+     * @param ultimoY         ultimo punto seguro vertical
      */
     private record Instantanea(int x, int y, int sentidoGravedad, double velocidadY,
                                boolean enSuelo, boolean colgando, int ultimoX, int ultimoY) {
