@@ -1,5 +1,6 @@
 ### Proyecto ###
 out/
+javadoc/
 *.class
 data/historial.txt
 

@@ -9,16 +9,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/**
- * Dibuja el piso y el techo rotos, las plataformas y los huecos mortales.
- *
- * <p>Los huecos se calculan una sola vez por fotograma a partir de los tramos
- * ordenados. Asi el pozo, las franjas y las senales de aviso usan exactamente
- * las mismas coordenadas.</p>
- *
- * @see Plataforma
- * @see EstadoJuego
- */
 public final class DibujoPlataformas {
 
     private static final Color CUERPO_SUELO = new Color(33, 33, 33);
@@ -44,13 +34,6 @@ public final class DibujoPlataformas {
     private DibujoPlataformas() {
     }
 
-    /**
-     * Dibuja todas las plataformas y los huecos del escenario.
-     *
-     * @param g           contexto grafico
-     * @param plataformas plataformas de la partida
-     * @param tick        contador de pasos para las animaciones
-     */
     public static void dibujar(Graphics2D g, List<Plataforma> plataformas, int tick) {
         if (plataformas == null || plataformas.isEmpty()) {
             return;
@@ -69,10 +52,16 @@ public final class DibujoPlataformas {
         }
 
         for (Plataforma plataforma : plataformas) {
-            switch (plataforma.tipo()) {
-                case SUELO -> dibujarSuelo(g, plataforma);
-                case TECHO -> dibujarTecho(g, plataforma);
-                case FLOTANTE -> dibujarFlotante(g, plataforma);
+            switch (plataforma.getTipo()) {
+                case SUELO:
+                    dibujarSuelo(g, plataforma);
+                    break;
+                case TECHO:
+                    dibujarTecho(g, plataforma);
+                    break;
+                case FLOTANTE:
+                    dibujarFlotante(g, plataforma);
+                    break;
             }
         }
 
@@ -84,26 +73,22 @@ public final class DibujoPlataformas {
         }
     }
 
-    /**
-     * Ordena los tramos de un tipo y calcula los huecos entre ellos.
-     *
-     * @param plataformas plataformas de la partida
-     * @param tipo        tipo de tramo que se quiere analizar
-     * @return huecos con ancho positivo
-     */
     private static List<Hueco> buscarHuecos(List<Plataforma> plataformas,
                                             Plataforma.Tipo tipo) {
-        List<Plataforma> tramos = plataformas.stream()
-                .filter(plataforma -> plataforma.tipo() == tipo)
-                .sorted(Comparator.comparingInt(Plataforma::x))
-                .toList();
+        List<Plataforma> tramos = new ArrayList<>();
+        for (Plataforma plataforma : plataformas) {
+            if (plataforma.getTipo() == tipo) {
+                tramos.add(plataforma);
+            }
+        }
+        tramos.sort(Comparator.comparingInt(Plataforma::getX));
 
         List<Hueco> huecos = new ArrayList<>();
         for (int i = 0; i < tramos.size() - 1; i++) {
             Plataforma actual = tramos.get(i);
             Plataforma siguiente = tramos.get(i + 1);
-            int inicio = actual.x() + actual.ancho();
-            int ancho = siguiente.x() - inicio;
+            int inicio = actual.getX() + actual.getAncho();
+            int ancho = siguiente.getX() - inicio;
             if (ancho > 0) {
                 huecos.add(new Hueco(inicio, ancho));
             }
@@ -111,18 +96,11 @@ public final class DibujoPlataformas {
         return huecos;
     }
 
-    /**
-     * Dibuja un hueco del piso con su pozo y sus rayos.
-     *
-     * @param g     contexto grafico
-     * @param hueco posicion y ancho del hueco
-     * @param tick  contador de pasos
-     */
     private static void dibujarHuecoPiso(Graphics2D g, Hueco hueco, int tick) {
-        int inicio = hueco.inicio();
-        int ancho = hueco.ancho();
+        int inicio = hueco.getInicio();
+        int ancho = hueco.getAncho();
         int alto = EstadoJuego.ALTO - EstadoJuego.PISO;
-        int centro = hueco.centro();
+        int centro = hueco.getCentro();
 
         dibujarPozo(g, inicio, ancho, EstadoJuego.PISO, alto);
         g.setColor(EstiloVisual.NEGRO);
@@ -149,18 +127,11 @@ public final class DibujoPlataformas {
         }
     }
 
-    /**
-     * Dibuja un hueco del techo con su pozo y sus rayos.
-     *
-     * @param g     contexto grafico
-     * @param hueco posicion y ancho del hueco
-     * @param tick  contador de pasos
-     */
     private static void dibujarHuecoTecho(Graphics2D g, Hueco hueco, int tick) {
-        int inicio = hueco.inicio();
-        int ancho = hueco.ancho();
+        int inicio = hueco.getInicio();
+        int ancho = hueco.getAncho();
         int arriba = EstadoJuego.TECHO - ALTO_HUECO_TECHO;
-        int centro = hueco.centro();
+        int centro = hueco.getCentro();
 
         dibujarPozo(g, inicio, ancho, arriba, ALTO_HUECO_TECHO);
         EstiloVisual.franjas(g, inicio, EstadoJuego.TECHO - 7, ancho, 7,
@@ -181,15 +152,6 @@ public final class DibujoPlataformas {
         }
     }
 
-    /**
-     * Rellena el pozo y sus bordes rojos.
-     *
-     * @param g      contexto grafico
-     * @param inicio coordenada horizontal del hueco
-     * @param ancho  ancho del hueco
-     * @param y      coordenada vertical superior
-     * @param alto   alto del pozo
-     */
     private static void dibujarPozo(Graphics2D g, int inicio, int ancho,
                                     int y, int alto) {
         g.setColor(POZO);
@@ -199,49 +161,26 @@ public final class DibujoPlataformas {
         g.fillRect(inicio + ancho - ANCHO_BORDE_POZO, y, ANCHO_BORDE_POZO, alto);
     }
 
-    /**
-     * Dibuja las franjas y la senal de aviso de un hueco del piso.
-     *
-     * @param g     contexto grafico
-     * @param hueco posicion y ancho del hueco
-     * @param tick  contador de pasos
-     */
     private static void dibujarAvisoPiso(Graphics2D g, Hueco hueco, int tick) {
-        int inicio = hueco.inicio();
-        int ancho = hueco.ancho();
+        int inicio = hueco.getInicio();
+        int ancho = hueco.getAncho();
         EstiloVisual.franjas(g, inicio - ANCHO_AVISO, EstadoJuego.PISO - 4,
                 ANCHO_AVISO, ALTO_AVISO_PISO, EstiloVisual.ROJO);
         EstiloVisual.franjas(g, inicio + ancho, EstadoJuego.PISO - 4,
                 ANCHO_AVISO, ALTO_AVISO_PISO, EstiloVisual.ROJO);
-        dibujarSenal(g, hueco.centro(), EstadoJuego.PISO - 32, tick, true);
+        dibujarSenal(g, hueco.getCentro(), EstadoJuego.PISO - 32, tick, true);
     }
 
-    /**
-     * Dibuja las franjas y la senal de aviso de un hueco del techo.
-     *
-     * @param g     contexto grafico
-     * @param hueco posicion y ancho del hueco
-     * @param tick  contador de pasos
-     */
     private static void dibujarAvisoTecho(Graphics2D g, Hueco hueco, int tick) {
-        int inicio = hueco.inicio();
-        int ancho = hueco.ancho();
+        int inicio = hueco.getInicio();
+        int ancho = hueco.getAncho();
         EstiloVisual.franjas(g, inicio - ANCHO_AVISO, EstadoJuego.TECHO - 6,
                 ANCHO_AVISO, ALTO_AVISO_TECHO, EstiloVisual.AMARILLO);
         EstiloVisual.franjas(g, inicio + ancho, EstadoJuego.TECHO - 6,
                 ANCHO_AVISO, ALTO_AVISO_TECHO, EstiloVisual.AMARILLO);
-        dibujarSenal(g, hueco.centro(), EstadoJuego.TECHO + 9, tick, false);
+        dibujarSenal(g, hueco.getCentro(), EstadoJuego.TECHO + 9, tick, false);
     }
 
-    /**
-     * Dibuja una senal de peligro con forma de cartel y flecha.
-     *
-     * @param g           contexto grafico
-     * @param centroX     centro horizontal de la senal
-     * @param y           coordenada vertical del cartel
-     * @param tick        contador de pasos
-     * @param apuntaAbajo {@code true} si la flecha senala hacia abajo
-     */
     private static void dibujarSenal(Graphics2D g, int centroX, int y, int tick,
                                      boolean apuntaAbajo) {
         int x = centroX - ANCHO_SENAL / 2;
@@ -282,16 +221,10 @@ public final class DibujoPlataformas {
         g.fillPolygon(flecha);
     }
 
-    /**
-     * Dibuja un tramo de piso.
-     *
-     * @param g          contexto grafico
-     * @param plataforma tramo de piso
-     */
     private static void dibujarSuelo(Graphics2D g, Plataforma plataforma) {
-        int x = plataforma.x();
-        int y = plataforma.y();
-        int ancho = plataforma.ancho();
+        int x = plataforma.getX();
+        int y = plataforma.getY();
+        int ancho = plataforma.getAncho();
         int alto = EstadoJuego.ALTO - y;
 
         g.setColor(CUERPO_SUELO);
@@ -321,17 +254,11 @@ public final class DibujoPlataformas {
         g.fillRect(x + ancho - 20, y + 24, 4, 4);
     }
 
-    /**
-     * Dibuja un tramo de techo.
-     *
-     * @param g          contexto grafico
-     * @param plataforma tramo de techo
-     */
     private static void dibujarTecho(Graphics2D g, Plataforma plataforma) {
-        int x = plataforma.x();
-        int y = plataforma.y();
-        int ancho = plataforma.ancho();
-        int alto = plataforma.alto();
+        int x = plataforma.getX();
+        int y = plataforma.getY();
+        int ancho = plataforma.getAncho();
+        int alto = plataforma.getAlto();
 
         g.setColor(EstiloVisual.NEGRO);
         g.fillRect(x + 5, y + 5, ancho, alto);
@@ -354,17 +281,11 @@ public final class DibujoPlataformas {
         EstiloVisual.franjas(g, x, y + alto - 7, ancho, 7, EstiloVisual.AMARILLO);
     }
 
-    /**
-     * Dibuja una plataforma flotante con su huella diagonal.
-     *
-     * @param g          contexto grafico
-     * @param plataforma plataforma flotante
-     */
     private static void dibujarFlotante(Graphics2D g, Plataforma plataforma) {
-        int x = plataforma.x();
-        int y = plataforma.y();
-        int ancho = plataforma.ancho();
-        int alto = plataforma.alto();
+        int x = plataforma.getX();
+        int y = plataforma.getY();
+        int ancho = plataforma.getAncho();
+        int alto = plataforma.getAlto();
 
         g.setColor(EstiloVisual.NEGRO);
         g.fillRect(x + 7, y + 7, ancho, alto);
@@ -408,20 +329,25 @@ public final class DibujoPlataformas {
         g.fillRect(x + ancho - 12, y + alto - 16, 2, 2);
     }
 
-    /**
-     * Hueco entre dos tramos consecutivos de un mismo tipo.
-     *
-     * @param inicio coordenada horizontal donde empieza el hueco
-     * @param ancho  ancho del hueco
-     */
-    private record Hueco(int inicio, int ancho) {
+    private static final class Hueco {
 
-        /**
-         * Devuelve el centro horizontal del hueco.
-         *
-         * @return coordenada central
-         */
-        private int centro() {
+        private final int inicio;
+        private final int ancho;
+
+        private Hueco(int inicio, int ancho) {
+            this.inicio = inicio;
+            this.ancho = ancho;
+        }
+
+        private int getInicio() {
+            return inicio;
+        }
+
+        private int getAncho() {
+            return ancho;
+        }
+
+        private int getCentro() {
             return inicio + ancho / 2;
         }
     }

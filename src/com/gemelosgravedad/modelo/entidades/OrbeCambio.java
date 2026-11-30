@@ -1,25 +1,11 @@
 package com.gemelosgravedad.modelo.entidades;
 
-import com.gemelosgravedad.modelo.juego.GestorColisiones;
 import com.gemelosgravedad.recursos.GestorRecursos;
 
 import java.awt.*;
 
-/**
- * Orbe de cambio: al recogerlo, los dos gemelos intercambian posicion y
- * sentido de la gravedad.
- *
- * <p>Flota mientras avanza para diferenciarse de los cristales y romper la
- * simetria de la partida.</p>
- *
- * @see ObjetoFlotante
- * @see GestorColisiones
- */
 public final class OrbeCambio extends ObjetoFlotante {
 
-    /**
-     * Puntos que otorga recoger el orbe.
-     */
     public static final int VALOR = 10;
 
     private static final Color MORADO = new Color(132, 74, 220);
@@ -29,30 +15,17 @@ public final class OrbeCambio extends ObjetoFlotante {
     private static final double VELOCIDAD_ANGULAR = 0.06;
     private static final int FRECUENCIA_PARPADEO = 8;
 
-    /**
-     * Crea un orbe de cambio.
-     *
-     * @param x         coordenada horizontal inicial
-     * @param y         coordenada vertical central de la oscilacion
-     * @param velocidad velocidad de avance horizontal
-     */
     public OrbeCambio(int x, int y, double velocidad) {
         super(x, y, 38, 38, velocidad, AMPLITUD, VELOCIDAD_ANGULAR);
         this.sprites = GestorRecursos.cargarCuadros("sprites/orbe", 2);
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public void actualizar() {
         super.actualizar();
         actualizarFlotacion();
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public void dibujar(Graphics2D g) {
         int x = getX();
@@ -86,11 +59,6 @@ public final class OrbeCambio extends ObjetoFlotante {
         g.fillRect(centroX - 2, centroY - 7, 4, 14);
     }
 
-    /**
-     * Devuelve los puntos que otorga el orbe.
-     *
-     * @return valor en puntos
-     */
     public int getValor() {
         return VALOR;
     }

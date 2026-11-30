@@ -1,21 +1,10 @@
 package com.gemelosgravedad.modelo.entidades;
 
 import com.gemelosgravedad.modelo.datos.TipoPowerUp;
-import com.gemelosgravedad.modelo.juego.PoderActivo;
 import com.gemelosgravedad.recursos.GestorRecursos;
 
 import java.awt.*;
 
-/**
- * Power-up que se recoge y activa un efecto temporal en los dos gemelos.
- *
- * <p>Flota mientras avanza. El tipo determina la duracion, el sprite, la letra
- * de respaldo y el color, de modo que no haya cadenas sueltas en el resto del
- * codigo.</p>
- *
- * @see TipoPowerUp
- * @see PoderActivo
- */
 public final class PowerUp extends ObjetoFlotante {
 
     private static final Color NEGRO = new Color(18, 18, 18);
@@ -28,32 +17,18 @@ public final class PowerUp extends ObjetoFlotante {
     private final TipoPowerUp tipo;
     private final Image imagen;
 
-    /**
-     * Crea un power-up del tipo indicado.
-     *
-     * @param x         coordenada horizontal inicial
-     * @param y         coordenada vertical central de la oscilacion
-     * @param tipo      tipo de power-up
-     * @param velocidad velocidad de avance horizontal
-     */
     public PowerUp(int x, int y, TipoPowerUp tipo, double velocidad) {
         super(x, y, 40, 40, velocidad, AMPLITUD, VELOCIDAD_ANGULAR);
         this.tipo = tipo;
         this.imagen = GestorRecursos.cargarImagen(tipo.getRutaSprite());
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public void actualizar() {
         super.actualizar();
         actualizarFlotacion();
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public void dibujar(Graphics2D g) {
         int x = getX();
@@ -97,11 +72,6 @@ public final class PowerUp extends ObjetoFlotante {
         g.fillRect(x + ancho - 10, y + alto - 10, 4, 4);
     }
 
-    /**
-     * Devuelve el tipo de power-up.
-     *
-     * @return tipo del power-up
-     */
     public TipoPowerUp getTipo() {
         return tipo;
     }

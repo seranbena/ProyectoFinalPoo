@@ -9,15 +9,6 @@ import com.gemelosgravedad.vista.componente.EstiloVisual;
 import java.awt.*;
 import java.util.Locale;
 
-/**
- * Dibuja el HUD superior: vidas, tiempo, puntos, power-up, nivel y jugador.
- *
- * <p>Todos los datos se leen del modelo. El HUD no guarda estado propio; el
- * parpadeo de invulnerabilidad se controla desde el panel.</p>
- *
- * @see EstadoJuego
- * @see Marcador
- */
 public final class DibujoHud {
 
     private static final Color SEPARADOR = new Color(62, 62, 62);
@@ -36,12 +27,6 @@ public final class DibujoHud {
     private DibujoHud() {
     }
 
-    /**
-     * Pinta la barra superior de datos.
-     *
-     * @param g      contexto grafico
-     * @param estado partida de la que se leen los datos
-     */
     public static void dibujar(Graphics2D g, EstadoJuego estado) {
         Marcador marcador = estado.getMarcador();
         PoderActivo poder = estado.getPoder();
@@ -88,12 +73,6 @@ public final class DibujoHud {
         g.drawString(nombre, X_NOMBRE - ancho, Y_TEXTO);
     }
 
-    /**
-     * Dibuja los cuadros de vida restantes.
-     *
-     * @param g     contexto grafico
-     * @param vidas vidas actuales
-     */
     private static void bloqueVidas(Graphics2D g, int vidas) {
         rotulo(g, "VIDAS", X_VIDAS, EstiloVisual.GRIS_CLARO);
         for (int i = 0; i < Marcador.VIDAS_INICIALES; i++) {
@@ -112,13 +91,6 @@ public final class DibujoHud {
         }
     }
 
-    /**
-     * Dibuja el power-up activo y sus segundos restantes.
-     *
-     * @param g     contexto grafico
-     * @param poder control del power-up
-     * @param x     coordenada horizontal del bloque
-     */
     private static void dibujarPoder(Graphics2D g, PoderActivo poder, int x) {
         TipoPowerUp tipo = poder.getTipo();
         if (tipo == null) {
@@ -132,14 +104,6 @@ public final class DibujoHud {
         g.drawString(tipo.name() + " " + poder.getSegundos() + " S", x, Y_TEXTO);
     }
 
-    /**
-     * Dibuja el rotulo pequeno de un bloque del HUD.
-     *
-     * @param g     contexto grafico
-     * @param texto texto del rotulo
-     * @param x     coordenada horizontal
-     * @param color color de la marca superior
-     */
     private static void rotulo(Graphics2D g, String texto, int x, Color color) {
         g.setColor(color);
         g.fillRect(x, 9, 20, 2);
@@ -148,12 +112,6 @@ public final class DibujoHud {
         g.drawString(texto, x, 21);
     }
 
-    /**
-     * Dibuja una linea vertical de separacion.
-     *
-     * @param g contexto grafico
-     * @param x coordenada horizontal
-     */
     private static void separador(Graphics2D g, int x) {
         g.setColor(SEPARADOR);
         g.fillRect(x, 10, 2, 42);

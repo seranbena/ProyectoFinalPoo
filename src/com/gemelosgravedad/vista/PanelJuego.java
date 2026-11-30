@@ -13,22 +13,11 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.io.Serial;
 import java.util.List;
 
-/**
- * Panel donde se dibuja la partida.
- *
- * <p>Solo pinta el estado que recibe del controlador: no aplica reglas ni
- * modifica el modelo. El parpadeo de invulnerabilidad se controla desde los
- * temporizadores del juego.</p>
- *
- * @see EstadoJuego
- * @see DibujoHud
- */
+// Panel que dibuja la partida y recibe el teclado.
 public final class PanelJuego extends JPanel {
 
-    @Serial
     private static final long serialVersionUID = 1L;
 
     private static final Color VELO_PAUSA = new Color(5, 5, 5, 220);
@@ -41,29 +30,16 @@ public final class PanelJuego extends JPanel {
 
     private transient EstadoJuego estado;
 
-    /**
-     * Indica si la partida esta pausada.
-     */
     private boolean pausado;
 
-    /**
-     * Controla la visibilidad de los gemelos durante la invulnerabilidad.
-     */
     private boolean parpadeoVisible = true;
 
-    /**
-     * Crea el panel de juego y su listener de foco.
-     */
     public PanelJuego() {
         setPreferredSize(new Dimension(EstadoJuego.ANCHO, EstadoJuego.ALTO));
         setBackground(EstiloVisual.CARBON);
         setFocusable(true);
         addMouseListener(new MouseAdapter() {
-            /**
-             * Devuelve el foco al panel cuando se hace clic sobre el.
-             *
-             * @param e evento del raton
-             */
+
             @Override
             public void mousePressed(MouseEvent e) {
                 requestFocusInWindow();
@@ -71,44 +47,23 @@ public final class PanelJuego extends JPanel {
         });
     }
 
-    /**
-     * Asocia la partida que se va a dibujar.
-     *
-     * @param estado partida activa o {@code null} antes de comenzar
-     */
     public void setEstado(EstadoJuego estado) {
         this.estado = estado;
         repaint();
     }
 
-    /**
-     * Indica si se debe dibujar el velo de pausa.
-     *
-     * @param pausado {@code true} para mostrar la pausa
-     */
     public void setPausado(boolean pausado) {
         this.pausado = pausado;
     }
 
-    /**
-     * Controla la visibilidad del parpadeo de invulnerabilidad.
-     *
-     * @param parpadeoVisible {@code true} si los gemelos deben verse
-     */
     public void setParpadeoVisible(boolean parpadeoVisible) {
         this.parpadeoVisible = parpadeoVisible;
     }
 
-    /**
-     * Pide el foco del teclado en el siguiente ciclo de Swing.
-     */
     public void pedirFoco() {
         SwingUtilities.invokeLater(this::requestFocusInWindow);
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -145,11 +100,6 @@ public final class PanelJuego extends JPanel {
         }
     }
 
-    /**
-     * Dibuja a los gemelos, respetando el parpadeo de invulnerabilidad.
-     *
-     * @param g contexto grafico
-     */
     private void dibujarJugadores(Graphics2D g) {
         boolean visible = !estado.getMarcador().isInvulnerable() || parpadeoVisible;
         if (!visible) {
@@ -161,12 +111,6 @@ public final class PanelJuego extends JPanel {
         amarillo.dibujar(g);
     }
 
-    /**
-     * Dibuja la leyenda inferior con los controles y el aviso de rescate.
-     *
-     * @param g    contexto grafico
-     * @param tick contador de pasos
-     */
     private void dibujarPie(Graphics2D g, int tick) {
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,
                 RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
@@ -201,12 +145,6 @@ public final class PanelJuego extends JPanel {
         g.drawString(derecha, x, EstadoJuego.ALTO - ALTO_PIE);
     }
 
-    /**
-     * Dibuja la etiqueta que explica como rescatar al gemelo colgado.
-     *
-     * @param g    contexto grafico
-     * @param tick contador de pasos
-     */
     private void dibujarRescate(Graphics2D g, int tick) {
         Jugador colgado = estado.getJugadorColgado();
         if (colgado == null) {
@@ -253,11 +191,6 @@ public final class PanelJuego extends JPanel {
         g.drawPolygon(flecha);
     }
 
-    /**
-     * Dibuja el cartel de pausa sobre la partida congelada.
-     *
-     * @param g contexto grafico
-     */
     private void dibujarPausa(Graphics2D g) {
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,
                 RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
@@ -308,12 +241,6 @@ public final class PanelJuego extends JPanel {
         g.drawString("La partida está congelada.", x + 36, y + 260);
     }
 
-    /**
-     * Dibuja un mensaje central mientras no hay partida.
-     *
-     * @param g     contexto grafico
-     * @param texto texto del mensaje
-     */
     private void dibujarMensaje(Graphics2D g, String texto) {
         g.setFont(EstiloVisual.titulo(22));
         FontMetrics medidas = g.getFontMetrics();

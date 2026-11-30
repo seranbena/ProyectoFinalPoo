@@ -6,15 +6,6 @@ import com.gemelosgravedad.vista.componente.EstiloVisual;
 import java.awt.*;
 import java.awt.geom.QuadCurve2D;
 
-/**
- * Dibuja la soga que une a los dos gemelos.
- *
- * <p>Cuelga con holgura mientras caminan y se tensa en rojo cuando uno queda
- * atrapado en un hueco. La curva se calcula a partir de los centros de ambos
- * jugadores para que el dibujo siga funcionando tras un intercambio.</p>
- *
- * @see Jugador
- */
 public final class DibujoCuerda {
 
     private static final Color CUERDA = new Color(12, 12, 12);
@@ -40,14 +31,6 @@ public final class DibujoCuerda {
     private DibujoCuerda() {
     }
 
-    /**
-     * Dibuja la soga entre los dos gemelos.
-     *
-     * @param g        contexto grafico
-     * @param azul     gemelo azul
-     * @param amarillo gemelo amarillo
-     * @param tick     contador de pasos para la animacion
-     */
     public static void dibujar(Graphics2D g, Jugador azul, Jugador amarillo, int tick) {
         if (azul == null || amarillo == null) {
             return;
@@ -91,23 +74,11 @@ public final class DibujoCuerda {
 
         Punto centro = punto(curva, 0.5);
         g.setColor(CUERDA);
-        g.fillRect((int) centro.x() - 7, (int) centro.y() - 7, 14, 14);
+        g.fillRect((int) centro.getX() - 7, (int) centro.getY() - 7, 14, 14);
         g.setColor(EstiloVisual.AMARILLO);
-        g.fillRect((int) centro.x() - 2, (int) centro.y() - 2, 4, 4);
+        g.fillRect((int) centro.getX() - 2, (int) centro.getY() - 2, 4, 4);
     }
 
-    /**
-     * Dibuja la soga tensa con vibracion y un rombo de aviso.
-     *
-     * @param g     contexto grafico
-     * @param x1    coordenada horizontal del primer gemelo
-     * @param y1    coordenada vertical del primer gemelo
-     * @param x2    coordenada horizontal del segundo gemelo
-     * @param y2    coordenada vertical del segundo gemelo
-     * @param perpX componente horizontal de la perpendicular
-     * @param perpY componente vertical de la perpendicular
-     * @param tick  contador de pasos
-     */
     private static void dibujarTensa(Graphics2D g, double x1, double y1,
                                      double x2, double y2, double perpX,
                                      double perpY, int tick) {
@@ -166,13 +137,6 @@ public final class DibujoCuerda {
         g.drawString("!", mx - 3, my + 5);
     }
 
-    /**
-     * Calcula un punto de la curva cuadratica.
-     *
-     * @param curva curva de la soga
-     * @param t     parametro entre cero y uno
-     * @return punto interpolado
-     */
     private static Punto punto(QuadCurve2D curva, double t) {
         double u = 1.0 - t;
         double x = u * u * curva.getX1() + 2 * u * t * curva.getCtrlX()
@@ -182,15 +146,9 @@ public final class DibujoCuerda {
         return new Punto(x, y);
     }
 
-    /**
-     * Dibuja una abrazadera metalica sobre la soga.
-     *
-     * @param g     contexto grafico
-     * @param punto posicion de la abrazadera
-     */
     private static void dibujarAbrazadera(Graphics2D g, Punto punto) {
-        int x = (int) Math.round(punto.x());
-        int y = (int) Math.round(punto.y());
+        int x = (int) Math.round(punto.getX());
+        int y = (int) Math.round(punto.getY());
         g.setColor(CUERDA);
         g.fillRect(x - 8, y - 6, 16, 12);
         g.setColor(EstiloVisual.AMARILLO);
@@ -199,12 +157,22 @@ public final class DibujoCuerda {
         g.fillRect(x - 2, y - 1, 4, 2);
     }
 
-    /**
-     * Punto bidimensional usado por la curva de la soga.
-     *
-     * @param x coordenada horizontal
-     * @param y coordenada vertical
-     */
-    private record Punto(double x, double y) {
+    private static final class Punto {
+
+        private final double x;
+        private final double y;
+
+        private Punto(double x, double y) {
+            this.x = x;
+            this.y = y;
+        }
+
+        private double getX() {
+            return x;
+        }
+
+        private double getY() {
+            return y;
+        }
     }
 }

@@ -2,38 +2,18 @@ package com.gemelosgravedad.vista.componente;
 
 import javax.swing.*;
 import java.awt.*;
-import java.io.Serial;
 import java.util.Locale;
 
-/**
- * Boton plano de esquinas redondeadas con acento de color.
- *
- * <p>No usa sombras ni bordes gruesos: el color de fondo y un contorno fino
- * marcan la jerarquia. El tamano se fija en el constructor para que los paneles
- * con {@link javax.swing.BoxLayout} conserven la misma alineacion.</p>
- */
 public final class BotonEstilo extends JButton {
 
-    @Serial
     private static final long serialVersionUID = 1L;
 
     private static final int RADIO = 12;
     private static final BasicStroke TRAZO_BORDE = new BasicStroke(1f);
     private static final BasicStroke TRAZO_BORDE_ACENTO = new BasicStroke(1.5f);
 
-    /**
-     * Color de fondo del boton en estado normal.
-     */
     private final Color colorBase;
 
-    /**
-     * Crea un boton con un tamano concreto.
-     *
-     * @param texto     etiqueta del boton
-     * @param colorBase color de fondo en estado normal
-     * @param ancho     ancho en pixeles
-     * @param alto      alto en pixeles
-     */
     public BotonEstilo(String texto, Color colorBase, int ancho, int alto) {
         super(texto == null ? "" : texto.toUpperCase(Locale.ROOT));
         this.colorBase = colorBase;
@@ -47,12 +27,6 @@ public final class BotonEstilo extends JButton {
         fijarTamano(ancho, alto);
     }
 
-    /**
-     * Ajusta el tamano en los tres metodos que Swing consulta.
-     *
-     * @param ancho ancho en pixeles
-     * @param alto  alto en pixeles
-     */
     private void fijarTamano(int ancho, int alto) {
         Dimension tamano = new Dimension(ancho, alto);
         setPreferredSize(tamano);
@@ -60,9 +34,6 @@ public final class BotonEstilo extends JButton {
         setMaximumSize(tamano);
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = (Graphics2D) g.create();

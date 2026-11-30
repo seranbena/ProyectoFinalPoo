@@ -7,18 +7,9 @@ import com.gemelosgravedad.vista.componente.PanelTarjeta;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
-import java.io.Serial;
 
-/**
- * Pantalla donde se elige entre un jugador y dos jugadores cooperativos.
- *
- * <p>El modo de dos jugadores reparte los gemelos: el jugador 1 controla al
- * azul del piso y el jugador 2 al amarillo del techo. Las vidas, el puntaje y
- * los power-ups siguen siendo del equipo.</p>
- */
 public final class PantallaModo extends PantallaBase {
 
-    @Serial
     private static final long serialVersionUID = 1L;
 
     private static final int ANCHO_TARJETA = 760;
@@ -26,24 +17,12 @@ public final class PantallaModo extends PantallaBase {
     private static final int ANCHO_BOTON = 320;
     private static final int ALTO_BOTON = 56;
 
-    /**
-     * Boton que inicia una partida de un jugador.
-     */
     private final BotonEstilo botonUnJugador;
 
-    /**
-     * Boton que inicia una partida cooperativa.
-     */
     private final BotonEstilo botonDosJugadores;
 
-    /**
-     * Boton que vuelve al menu principal.
-     */
     private final BotonEstilo botonVolver;
 
-    /**
-     * Crea la pantalla de seleccion de modo y sus tres acciones.
-     */
     public PantallaModo() {
         super();
         botonUnJugador = new BotonEstilo("1 JUGADOR", EstiloVisual.NEGRO,
@@ -56,11 +35,6 @@ public final class PantallaModo extends PantallaBase {
                 "");
     }
 
-    /**
-     * Crea el contenido central con la tarjeta de modos.
-     *
-     * @return contenedor central
-     */
     private JPanel crearCentro() {
         JPanel centro = new JPanel(new GridBagLayout());
         centro.setOpaque(false);
@@ -75,11 +49,6 @@ public final class PantallaModo extends PantallaBase {
         return centro;
     }
 
-    /**
-     * Crea la tarjeta con la explicacion de cada modo y los botones.
-     *
-     * @return tarjeta de seleccion
-     */
     private JPanel crearTarjeta() {
         PanelTarjeta tarjeta = new PanelTarjeta(EstiloVisual.BLANCO,
                 EstiloVisual.NEGRO);
@@ -112,7 +81,6 @@ public final class PantallaModo extends PantallaBase {
                 EstiloVisual.PAPEL));
         cuerpo.add(Box.createVerticalStrut(20));
 
-
         JPanel filaModos = new JPanel(new FlowLayout(FlowLayout.LEFT, 14, 0));
         filaModos.setOpaque(false);
         filaModos.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -131,14 +99,6 @@ public final class PantallaModo extends PantallaBase {
         return tarjeta;
     }
 
-    /**
-     * Crea una fila con un rotulo y una explicacion breve.
-     *
-     * @param titulo  texto del rotulo
-     * @param detalle explicacion del modo
-     * @param acento  color del rotulo
-     * @return panel de la fila
-     */
     private JPanel crearFila(String titulo, String detalle, Color acento) {
         JPanel fila = new JPanel();
         fila.setOpaque(false);
@@ -164,29 +124,14 @@ public final class PantallaModo extends PantallaBase {
         return fila;
     }
 
-    /**
-     * Registra el oyente del boton de un jugador.
-     *
-     * @param oyente accion que se ejecuta al pulsar
-     */
     public void alUnJugador(ActionListener oyente) {
         botonUnJugador.addActionListener(oyente);
     }
 
-    /**
-     * Registra el oyente del boton de dos jugadores.
-     *
-     * @param oyente accion que se ejecuta al pulsar
-     */
     public void alDosJugadores(ActionListener oyente) {
         botonDosJugadores.addActionListener(oyente);
     }
 
-    /**
-     * Registra el oyente del boton Volver.
-     *
-     * @param oyente accion que se ejecuta al pulsar
-     */
     public void alVolver(ActionListener oyente) {
         botonVolver.addActionListener(oyente);
     }

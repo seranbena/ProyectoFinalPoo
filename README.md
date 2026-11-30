@@ -78,10 +78,13 @@ java -cp "out;resources" com.gemelosgravedad.app.Main
 ```text
 src/com/gemelosgravedad/
 ├── app/          # Punto de entrada (Main)
-├── controlador/  # Navegación, bucle de juego (60 FPS), entrada, hilos y puntajes
-├── modelo/       # Entidades selladas, interfaces, datos y lógica de simulación
+├── controlador/  # Navegación, bucle de juego, entrada, hilos y puntajes
+├── modelo/
+│   ├── datos/      # Puntaje, Plataforma, Efecto, TipoPowerUp, RegistroPartida y FormatoTiempo
+│   ├── entidades/  # Entidad, Jugador, enemigos, coleccionables y power-ups
+│   ├── interfaces/ # Actualizable y Dibujable
+│   └── juego/      # EstadoJuego, Marcador, PoderActivo, Nivel y colisiones
 ├── recursos/     # Carga de sprites, audio y localización de recursos
-├── util/         # Utilidades compartidas (FormatoTiempo)
 └── vista/        # VentanaPrincipal, PanelJuego, componentes, dibujadores y pantallas
 ```
 
@@ -91,5 +94,4 @@ src/com/gemelosgravedad/
 
 - **Autor:** Sergio Andrés Naranjo Benavides (`seranbena`) — Universidad Autónoma de Manizales (UAM).
 - **Herramientas externas y de IA citadas:**
-  - **Google Gemini / Antigravity:** asistencia en refactorización MVC, revisión de concurrencia y documentación.
-  - **UMLDoclet (2.3.4):** generación de documentación Javadoc y diagramas de dependencias en `javadoc/`.
+  - **Google Gemini / Antigravity:** asistencia en refactorización MVC y revisión de concurrencia.

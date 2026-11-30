@@ -4,11 +4,6 @@ import com.gemelosgravedad.modelo.juego.EstadoJuego;
 
 import java.awt.*;
 
-/**
- * Enemigo volador que avanza y sube o baja en forma de onda.
- *
- * @see Enemigo
- */
 public final class EnemigoVolador extends Enemigo {
 
     private static final Color NEGRO = new Color(18, 18, 18);
@@ -27,25 +22,12 @@ public final class EnemigoVolador extends Enemigo {
     private final double baseY;
     private double angulo;
 
-    /**
-     * Crea un enemigo volador.
-     *
-     * @param x         coordenada horizontal inicial
-     * @param y         coordenada vertical central de la oscilacion
-     * @param velocidad velocidad de avance horizontal
-     */
     public EnemigoVolador(int x, int y, double velocidad) {
         super(x, y, 56, 44, velocidad, "sprites/enemigo_volador", 2);
         this.baseY = y;
         this.angulo = 0;
     }
 
-    /**
-     * {@inheritDoc}
-     *
-     * <p>Ademas del avance horizontal, calcula la posicion vertical de la onda
-     * y la mantiene dentro de la zona jugable.</p>
-     */
     @Override
     public void actualizar() {
         super.actualizar();
@@ -60,9 +42,6 @@ public final class EnemigoVolador extends Enemigo {
         setY(nuevoY);
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public void dibujar(Graphics2D g) {
         if (dibujarSprite(g, false)) {

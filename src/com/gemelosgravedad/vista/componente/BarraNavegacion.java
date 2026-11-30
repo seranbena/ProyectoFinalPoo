@@ -4,13 +4,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.Locale;
 
-/**
- * Barras negras de cabecera y pie compartidas por las pantallas.
- *
- * <p>Tambien construye los chips de rotulo y la zona de acciones que aparece
- * bajo las tablas. Al reutilizar estas piezas, las pantallas solo declaran su
- * contenido central.</p>
- */
 public final class BarraNavegacion {
 
     private static final int MARGEN_HORIZONTAL = 22;
@@ -19,14 +12,6 @@ public final class BarraNavegacion {
     private BarraNavegacion() {
     }
 
-    /**
-     * Crea una etiqueta limpia sin forzar mayusculas.
-     *
-     * @param texto  texto de la etiqueta
-     * @param fuente fuente que se aplica
-     * @param color  color del texto
-     * @return etiqueta configurada
-     */
     private static JLabel etiqueta(String texto, Font fuente, Color color) {
         JLabel etiqueta = new JLabel(texto == null ? "" : texto);
         etiqueta.setFont(fuente);
@@ -34,15 +19,6 @@ public final class BarraNavegacion {
         return etiqueta;
     }
 
-    /**
-     * Crea la cabecera oscura con metadato izquierdo, titulo central y metadato
-     * derecho.
-     *
-     * @param izquierda texto del extremo izquierdo
-     * @param centro    titulo central
-     * @param derecha   texto del extremo derecho
-     * @return panel de cabecera
-     */
     public static JPanel banda(String izquierda, String centro, String derecha) {
         JPanel barra = new JPanel(new BorderLayout(SEPARACION, 0));
         barra.setBackground(EstiloVisual.NEGRO);
@@ -66,13 +42,6 @@ public final class BarraNavegacion {
         return barra;
     }
 
-    /**
-     * Crea el pie con una linea divisoria suave sobre una barra oscura.
-     *
-     * @param izquierda leyenda izquierda
-     * @param derecha   leyenda derecha
-     * @return panel de pie
-     */
     public static JPanel pie(String izquierda, String derecha) {
         JPanel barra = new JPanel(new GridLayout(1, 2, SEPARACION, 0));
         barra.setBackground(EstiloVisual.NEGRO);
@@ -91,14 +60,6 @@ public final class BarraNavegacion {
         return barra;
     }
 
-    /**
-     * Crea un chip negro con texto corto.
-     *
-     * @param texto  texto del chip
-     * @param fondo  color de fondo
-     * @param frente color del texto
-     * @return etiqueta configurada como chip
-     */
     public static JLabel chip(String texto, Color fondo, Color frente) {
         JLabel chip = new JLabel(texto == null ? "" : texto.toUpperCase(Locale.ROOT));
         chip.setOpaque(true);
@@ -109,12 +70,6 @@ public final class BarraNavegacion {
         return chip;
     }
 
-    /**
-     * Crea una zona de acciones con los botones alineados a la derecha.
-     *
-     * @param botones botones que se colocan en el extremo derecho
-     * @return panel de acciones
-     */
     public static JPanel acciones(JComponent... botones) {
         JPanel acciones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
         acciones.setOpaque(false);

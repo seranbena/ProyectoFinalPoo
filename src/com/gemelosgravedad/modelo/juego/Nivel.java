@@ -4,16 +4,6 @@ import com.gemelosgravedad.modelo.datos.Plataforma;
 
 import java.util.List;
 
-/**
- * Diseno fijo del escenario: piso roto, techo con huecos y plataformas
- * flotantes.
- *
- * <p>Las alturas se definen una sola vez para que el dibujo y las colisiones
- * trabajen con las mismas dimensiones. La lista devuelta es inmutable.</p>
- *
- * @see Plataforma
- * @see EstadoJuego
- */
 public final class Nivel {
 
     private static final int ALTO_SUELO = 60;
@@ -23,11 +13,6 @@ public final class Nivel {
     private Nivel() {
     }
 
-    /**
-     * Crea las plataformas del unico escenario del juego.
-     *
-     * @return lista inmutable de plataformas del nivel
-     */
     public static List<Plataforma> crearPlataformas() {
         int yTecho = EstadoJuego.TECHO - ALTO_TECHO;
 

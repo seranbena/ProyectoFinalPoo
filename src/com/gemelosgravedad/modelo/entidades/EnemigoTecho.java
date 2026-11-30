@@ -2,11 +2,6 @@ package com.gemelosgravedad.modelo.entidades;
 
 import java.awt.*;
 
-/**
- * Enemigo que camina cabeza abajo por el techo.
- *
- * @see Enemigo
- */
 public final class EnemigoTecho extends Enemigo {
 
     private static final Color NEGRO = new Color(18, 18, 18);
@@ -14,20 +9,10 @@ public final class EnemigoTecho extends Enemigo {
     private static final Color MORADO_OSCURO = new Color(66, 28, 120);
     private static final int FRECUENCIA_ALETEO = 5;
 
-    /**
-     * Crea un enemigo de techo.
-     *
-     * @param x         coordenada horizontal inicial
-     * @param y         coordenada vertical inicial
-     * @param velocidad velocidad de avance horizontal
-     */
     public EnemigoTecho(int x, int y, double velocidad) {
         super(x, y, 58, 50, velocidad, "sprites/enemigo_techo", 2);
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public void dibujar(Graphics2D g) {
         if (dibujarSprite(g, true)) {

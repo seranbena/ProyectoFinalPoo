@@ -4,18 +4,9 @@ import com.gemelosgravedad.recursos.GestorRecursos;
 
 import javax.swing.*;
 import java.awt.*;
-import java.io.Serial;
 
-/**
- * Fondo de papel con rejilla tecnica, marco negro y barra roja lateral.
- *
- * <p>Es solo decoracion: no contiene reglas del juego. Las pantallas de menu lo
- * usan como base y agregan sus propios componentes encima. Si se indica una
- * imagen y el archivo existe, se dibuja en lugar del papel procedural.</p>
- */
 public class PanelFondo extends JPanel {
 
-    @Serial
     private static final long serialVersionUID = 1L;
 
     private static final Color REJILLA = new Color(228, 228, 228);
@@ -26,26 +17,14 @@ public class PanelFondo extends JPanel {
     private static final BasicStroke TRAZO_FINO = new BasicStroke(1f);
     private static final BasicStroke TRAZO_MEDIO = new BasicStroke(1.2f);
 
-    /**
-     * Imagen opcional de fondo; {@code null} si no se configuro o no existe.
-     */
     private final transient Image imagenFondo;
 
-    /**
-     * Crea un fondo que usa una imagen si esta disponible.
-     *
-     * @param rutaImagen ruta relativa dentro de {@code resources}, o
-     *                   {@code null} para usar solo el fondo procedural
-     */
     public PanelFondo(String rutaImagen) {
         imagenFondo = rutaImagen == null
                 ? null
                 : GestorRecursos.cargarImagen(rutaImagen);
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -67,13 +46,6 @@ public class PanelFondo extends JPanel {
         }
     }
 
-    /**
-     * Dibuja la imagen escalada para cubrir todo el panel sin deformarla.
-     *
-     * @param g2    contexto grafico
-     * @param ancho ancho del panel
-     * @param alto  alto del panel
-     */
     private void dibujarImagenCubriendo(Graphics2D g2, int ancho, int alto) {
         int anchoImagen = imagenFondo.getWidth(null);
         int altoImagen = imagenFondo.getHeight(null);
@@ -90,13 +62,6 @@ public class PanelFondo extends JPanel {
         g2.drawImage(imagenFondo, x, y, anchoDibujo, altoDibujo, null);
     }
 
-    /**
-     * Dibuja el fondo procedural de papel y rejilla.
-     *
-     * @param g2    contexto grafico
-     * @param ancho ancho del panel
-     * @param alto  alto del panel
-     */
     private void dibujarPapel(Graphics2D g2, int ancho, int alto) {
         g2.setColor(EstiloVisual.PAPEL);
         g2.fillRect(0, 0, ancho, alto);

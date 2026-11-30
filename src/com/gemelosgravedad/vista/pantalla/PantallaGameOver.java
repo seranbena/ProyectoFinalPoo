@@ -6,14 +6,9 @@ import com.gemelosgravedad.vista.componente.*;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
-import java.io.Serial;
 
-/**
- * Resultado final de alto contraste con reinicio y vuelta al menu.
- */
 public final class PantallaGameOver extends PantallaBase {
 
-    @Serial
     private static final long serialVersionUID = 1L;
 
     private static final int ANCHO_CARTEL = 414;
@@ -22,41 +17,20 @@ public final class PantallaGameOver extends PantallaBase {
     private static final int ANCHO_BOTON = 352;
     private static final int ALTO_BOTON = 52;
 
-    /**
-     * Etiqueta con el nombre del jugador o del equipo.
-     */
     private final JLabel etiquetaNombre;
 
-    /**
-     * Rotulo que indica si el resultado es individual o de equipo.
-     */
     private final JLabel rotuloNombre;
 
-    /**
-     * Etiqueta con el puntaje final.
-     */
     private final JLabel etiquetaPuntos;
 
-    /**
-     * Etiqueta con el tiempo sobrevivido.
-     */
     private final JLabel etiquetaTiempo;
 
-    /**
-     * Boton que repite la partida con el mismo jugador.
-     */
     private final BotonEstilo botonReiniciar;
 
-    /**
-     * Boton que vuelve al menu principal.
-     */
     private final BotonEstilo botonMenu;
 
     private final BotonEstilo botonTop3;
 
-    /**
-     * Crea la pantalla de resultado final.
-     */
     public PantallaGameOver() {
         super();
         etiquetaNombre = new JLabel("—");
@@ -72,11 +46,6 @@ public final class PantallaGameOver extends PantallaBase {
         montar("", "", "", crearCentro(), "", "");
     }
 
-    /**
-     * Crea el contenido central con el cartel y los resultados.
-     *
-     * @return contenedor central
-     */
     private JPanel crearCentro() {
         JPanel centro = new JPanel(new GridBagLayout());
         centro.setOpaque(false);
@@ -95,11 +64,6 @@ public final class PantallaGameOver extends PantallaBase {
         return centro;
     }
 
-    /**
-     * Crea el cartel tipografico del fin de partida.
-     *
-     * @return tarjeta del cartel
-     */
     private JPanel crearCartel() {
         PanelTarjeta cartel = new PanelTarjeta(EstiloVisual.NEGRO,
                 EstiloVisual.GRIS_CLARO);
@@ -151,11 +115,6 @@ public final class PantallaGameOver extends PantallaBase {
         return cartel;
     }
 
-    /**
-     * Crea la tarjeta con los datos del resultado y los botones.
-     *
-     * @return tarjeta de resultados
-     */
     private JPanel crearResultados() {
         PanelTarjeta resultados = new PanelTarjeta(EstiloVisual.BLANCO,
                 EstiloVisual.NEGRO);
@@ -214,54 +173,28 @@ public final class PantallaGameOver extends PantallaBase {
         return resultados;
     }
 
-    /**
-     * Rellena la pantalla con el resultado de la ultima partida.
-     *
-     * @param resultado resultado que se quiere mostrar; se ignora si es nulo
-     */
     public void setDatos(Puntaje resultado) {
         if (resultado == null) {
             return;
         }
-        etiquetaNombre.setText(resultado.nombre());
-        etiquetaPuntos.setText(String.valueOf(resultado.puntos()));
+        etiquetaNombre.setText(resultado.getNombre());
+        etiquetaPuntos.setText(String.valueOf(resultado.getPuntos()));
         etiquetaTiempo.setText("TIEMPO: " + resultado.getTiempoTexto());
     }
 
-    /**
-     * Rellena la pantalla y ajusta el rotulo al modo de juego.
-     *
-     * @param resultado    resultado que se quiere mostrar
-     * @param dosJugadores {@code true} si el resultado es de un equipo
-     */
     public void setDatos(Puntaje resultado, boolean dosJugadores) {
         rotuloNombre.setText(dosJugadores ? "EQUIPO" : "JUGADOR");
         setDatos(resultado);
     }
 
-    /**
-     * Registra el oyente del boton Reiniciar.
-     *
-     * @param oyente accion que se ejecuta al pulsar
-     */
     public void alReiniciar(ActionListener oyente) {
         botonReiniciar.addActionListener(oyente);
     }
 
-    /**
-     * Registra el oyente del boton Top 3.
-     *
-     * @param oyente accion que se ejecuta al pulsar
-     */
     public void alTop3(ActionListener oyente) {
         botonTop3.addActionListener(oyente);
     }
 
-    /**
-     * Registra el oyente del boton Menu principal.
-     *
-     * @param oyente accion que se ejecuta al pulsar
-     */
     public void alMenu(ActionListener oyente) {
         botonMenu.addActionListener(oyente);
     }

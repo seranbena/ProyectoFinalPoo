@@ -7,18 +7,9 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
-import java.io.Serial;
 
-/**
- * Manual de operaciones: controles, objetivo, enemigos y power-ups.
- *
- * <p>Las dos columnas se construyen con las mismas piezas de estilo que el
- * resto de pantallas. Los datos variables de los power-ups se leen de
- * {@link TipoPowerUp} para no repetir duraciones en la interfaz.</p>
- */
 public final class PantallaInstrucciones extends PantallaBase {
 
-    @Serial
     private static final long serialVersionUID = 1L;
 
     private static final int LADO_ICONO = 12;
@@ -26,14 +17,8 @@ public final class PantallaInstrucciones extends PantallaBase {
     private static final int ANCHO_BOTON = 240;
     private static final int ALTO_BOTON = 50;
 
-    /**
-     * Boton que vuelve al menu principal.
-     */
     private final BotonEstilo botonVolver;
 
-    /**
-     * Crea el manual de operaciones y su boton de vuelta.
-     */
     public PantallaInstrucciones() {
         super();
         botonVolver = new BotonEstilo("VOLVER", EstiloVisual.NEGRO,
@@ -42,11 +27,6 @@ public final class PantallaInstrucciones extends PantallaBase {
                 "");
     }
 
-    /**
-     * Crea el contenido central con las columnas y las acciones.
-     *
-     * @return contenedor central
-     */
     private JPanel crearCentro() {
         JPanel principal = new JPanel(new BorderLayout());
         principal.setOpaque(false);
@@ -57,11 +37,6 @@ public final class PantallaInstrucciones extends PantallaBase {
         return principal;
     }
 
-    /**
-     * Crea las dos columnas del manual.
-     *
-     * @return panel con las columnas
-     */
     private JPanel crearColumnas() {
         JPanel columnas = new JPanel(new GridLayout(1, 2, 26, 0));
         columnas.setOpaque(false);
@@ -129,13 +104,6 @@ public final class PantallaInstrucciones extends PantallaBase {
         return columnas;
     }
 
-    /**
-     * Agrega una cabecera de seccion a una tarjeta.
-     *
-     * @param tarjeta tarjeta que recibe la seccion
-     * @param titulo  texto de la seccion
-     * @param acento  color del texto
-     */
     private static void seccion(JPanel tarjeta, String titulo, Color acento) {
         if (tarjeta.getComponentCount() > 0) {
             tarjeta.add(Box.createVerticalStrut(9));
@@ -152,14 +120,6 @@ public final class PantallaInstrucciones extends PantallaBase {
         tarjeta.add(Box.createVerticalStrut(5));
     }
 
-    /**
-     * Agrega una linea de texto a una tarjeta.
-     *
-     * @param tarjeta tarjeta que recibe la linea
-     * @param texto   contenido
-     * @param color   color del texto
-     * @param fuerte  {@code true} para usar negrita monoespaciada
-     */
     private static void linea(JPanel tarjeta, String texto, Color color,
                               boolean fuerte) {
         JLabel etiqueta = new JLabel(texto);
@@ -172,14 +132,6 @@ public final class PantallaInstrucciones extends PantallaBase {
         tarjeta.add(etiqueta);
     }
 
-    /**
-     * Agrega una fila con icono de color a una tarjeta.
-     *
-     * @param tarjeta tarjeta que recibe la fila
-     * @param color   color del icono
-     * @param nombre  nombre del elemento
-     * @param detalle descripcion breve
-     */
     private static void filaEnemigo(JPanel tarjeta, Color color, String nombre,
                                     String detalle) {
         JLabel fila = new JLabel(nombre + "  /  " + detalle);
@@ -192,12 +144,6 @@ public final class PantallaInstrucciones extends PantallaBase {
         tarjeta.add(fila);
     }
 
-    /**
-     * Crea un icono cuadrado redondeado de color con borde sutil.
-     *
-     * @param color color del cuadrado
-     * @return icono generado
-     */
     private static ImageIcon crearIcono(Color color) {
         BufferedImage imagen = new BufferedImage(LADO_ICONO, LADO_ICONO,
                 BufferedImage.TYPE_INT_ARGB);
@@ -215,11 +161,6 @@ public final class PantallaInstrucciones extends PantallaBase {
         return new ImageIcon(imagen);
     }
 
-    /**
-     * Registra el oyente del boton Volver.
-     *
-     * @param oyente accion que se ejecuta al pulsar
-     */
     public void alVolver(ActionListener oyente) {
         botonVolver.addActionListener(oyente);
     }
