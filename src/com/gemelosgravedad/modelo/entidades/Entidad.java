@@ -16,8 +16,7 @@ import java.awt.*;
  * @see EntidadDesplazable
  * @see Jugador
  */
-public abstract sealed class Entidad implements Actualizable, Dibujable
-        permits Jugador, EntidadDesplazable {
+public abstract class Entidad implements Actualizable, Dibujable {
 
     /**
      * Fotogramas que se mantiene visible cada cuadro de una animacion.

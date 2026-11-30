@@ -228,7 +228,7 @@ public final class PanelJuego extends JPanel {
         int y = colgadoAbajo
                 ? colgado.getY() - 38
                 : colgado.getY() + colgado.getAlto() + 16;
-        y = Math.max(70, Math.min(y, EstadoJuego.ALTO - 66));
+        y = Math.clamp(y, 70, EstadoJuego.ALTO - 66);
 
         g.setColor(EstiloVisual.CARBON_CLARO);
         g.fillRect(x + 4, y + 4, ancho, 22);

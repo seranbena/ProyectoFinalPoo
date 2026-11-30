@@ -8,7 +8,7 @@ import java.util.Optional;
  * Resultado de una partida guardado en el historial.
  *
  * <p>El nombre y la fecha se normalizan en el constructor compacto del record
- * para que nunca rompan el formato de linea usado por el archivo
+ * para que nunca rompan el formato de línea usado por el archivo
  * {@code data/historial.txt}: los campos se separan con punto y coma.</p>
  *
  * @param nombre   nombre del jugador o del equipo, ya normalizado

@@ -50,10 +50,6 @@ public class GestorColisiones {
 
     /**
      * Recorre las entidades y resuelve las colisiones con los dos gemelos.
-     *
-     * <p>El {@code switch} es exhaustivo porque la jerarquia de {@link Entidad}
-     * esta sellada: si se agrega un tipo nuevo, el compilador obliga a tratarlo
-     * aqui.</p>
      */
     public void revisar() {
         for (int i = entidades.size() - 1; i >= 0; i--) {
@@ -63,14 +59,14 @@ public class GestorColisiones {
             if (!golpea) {
                 continue;
             }
-            switch (entidad) {
-                case Cristal cristal -> recogerCristal(cristal, i);
-                case PowerUp powerUp -> recogerPowerUp(powerUp, i);
-                case OrbeCambio orbe -> recogerOrbe(orbe, i);
-                case Enemigo enemigo -> chocarConEnemigo(i);
-                case Jugador jugador -> {
-                    // Los gemelos no colisionan contra si mismos.
-                }
+            if (entidad instanceof Cristal) {
+                recogerCristal((Cristal) entidad, i);
+            } else if (entidad instanceof PowerUp) {
+                recogerPowerUp((PowerUp) entidad, i);
+            } else if (entidad instanceof OrbeCambio) {
+                recogerOrbe((OrbeCambio) entidad, i);
+            } else if (entidad instanceof Enemigo) {
+                chocarConEnemigo(i);
             }
         }
     }

@@ -10,8 +10,7 @@ package com.gemelosgravedad.modelo.entidades;
  * @see PowerUp
  * @see OrbeCambio
  */
-public abstract sealed class ObjetoFlotante extends EntidadDesplazable
-        permits PowerUp, OrbeCambio {
+public abstract  class ObjetoFlotante extends EntidadDesplazable {
 
     private final double baseY;
     private final double amplitud;

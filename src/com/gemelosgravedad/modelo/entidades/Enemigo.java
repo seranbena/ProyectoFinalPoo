@@ -13,8 +13,7 @@ import com.gemelosgravedad.recursos.GestorRecursos;
  * @see EnemigoTecho
  * @see EnemigoVolador
  */
-public abstract sealed class Enemigo extends EntidadDesplazable
-        permits EnemigoCaminante, EnemigoTecho, EnemigoVolador {
+public abstract class Enemigo extends EntidadDesplazable {
 
     /**
      * Crea un enemigo y carga su animacion.

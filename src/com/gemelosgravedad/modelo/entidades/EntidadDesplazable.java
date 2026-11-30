@@ -11,8 +11,7 @@ package com.gemelosgravedad.modelo.entidades;
  * @see Enemigo
  * @see ObjetoFlotante
  */
-public abstract sealed class EntidadDesplazable extends Entidad
-        permits Cristal, Enemigo, ObjetoFlotante {
+public abstract  class EntidadDesplazable extends Entidad {
 
     /**
      * Margen por defecto que se deja antes de desactivar una entidad.
