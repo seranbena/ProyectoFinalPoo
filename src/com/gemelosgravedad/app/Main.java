@@ -9,8 +9,7 @@ import java.util.logging.Logger;
 
 /**
  * Punto de entrada de la aplicacion.
- *
- * <p>Carga los sonidos, intenta usar el aspecto del sistema y arranca la
+1 * <p>Carga los sonidos, intenta usar el aspecto del sistema y arranca la
  * navegacion en el hilo de eventos de Swing.</p>
  *
  * @see ControladorNavegacion
@@ -21,12 +20,11 @@ public final class Main {
     private static final Logger REGISTRO = Logger.getLogger(Main.class.getName());
 
     private Main() {
+
     }
 
     /**
      * Arranca la aplicacion.
-     *
-     * @param args argumentos de linea de comandos; no se usan
      */
     public static void main(String[] args) {
         try {
