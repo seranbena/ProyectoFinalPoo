@@ -12,32 +12,32 @@
 	hide empty fields
 	hide empty methods
 
+	com.gemelosgravedad.vista.dibujo --> com.gemelosgravedad.modelo.entidades
+	com.gemelosgravedad.vista.dibujo --> com.gemelosgravedad.modelo.juego
+	com.gemelosgravedad.vista.dibujo --> com.gemelosgravedad.modelo.datos
 	com.gemelosgravedad.controlador --> com.gemelosgravedad.vista
 	com.gemelosgravedad.controlador --> com.gemelosgravedad.modelo.juego
 	com.gemelosgravedad.controlador --> com.gemelosgravedad.modelo.entidades
 	com.gemelosgravedad.controlador --> com.gemelosgravedad.modelo.datos
+	com.gemelosgravedad.vista.pantalla --> com.gemelosgravedad.vista.componente
+	com.gemelosgravedad.vista.pantalla --> com.gemelosgravedad.modelo.datos
 	com.gemelosgravedad.modelo.entidades --> com.gemelosgravedad.modelo.interfaces
 	com.gemelosgravedad.modelo.entidades --> com.gemelosgravedad.modelo.datos
 	com.gemelosgravedad.modelo.juego --> com.gemelosgravedad.modelo.entidades
 	com.gemelosgravedad.modelo.juego --> com.gemelosgravedad.modelo.datos
 	com.gemelosgravedad.vista --> com.gemelosgravedad.modelo.juego
 	com.gemelosgravedad.vista --> com.gemelosgravedad.vista.pantalla
-	com.gemelosgravedad.vista.dibujo --> com.gemelosgravedad.modelo.entidades
-	com.gemelosgravedad.vista.dibujo --> com.gemelosgravedad.modelo.juego
-	com.gemelosgravedad.vista.dibujo --> com.gemelosgravedad.modelo.datos
-	com.gemelosgravedad.vista.pantalla --> com.gemelosgravedad.vista.componente
-	com.gemelosgravedad.vista.pantalla --> com.gemelosgravedad.modelo.datos
 
 	' Package links
+	class "com.gemelosgravedad.vista.dibujo" [[com\gemelosgravedad\vista\dibujo\package-summary.html]]
+	class "com.gemelosgravedad.modelo.entidades" [[com\gemelosgravedad\modelo\entidades\package-summary.html]]
+	class "com.gemelosgravedad.modelo.juego" [[com\gemelosgravedad\modelo\juego\package-summary.html]]
+	class "com.gemelosgravedad.modelo.datos" [[com\gemelosgravedad\modelo\datos\package-summary.html]]
 	class "com.gemelosgravedad.controlador" [[com\gemelosgravedad\controlador\package-summary.html]]
 	class "com.gemelosgravedad.vista" [[com\gemelosgravedad\vista\package-summary.html]]
-	class "com.gemelosgravedad.modelo.juego" [[com\gemelosgravedad\modelo\juego\package-summary.html]]
-	class "com.gemelosgravedad.modelo.entidades" [[com\gemelosgravedad\modelo\entidades\package-summary.html]]
-	class "com.gemelosgravedad.modelo.datos" [[com\gemelosgravedad\modelo\datos\package-summary.html]]
-	class "com.gemelosgravedad.modelo.interfaces" [[com\gemelosgravedad\modelo\interfaces\package-summary.html]]
 	class "com.gemelosgravedad.vista.pantalla" [[com\gemelosgravedad\vista\pantalla\package-summary.html]]
-	class "com.gemelosgravedad.vista.dibujo" [[com\gemelosgravedad\vista\dibujo\package-summary.html]]
 	class "com.gemelosgravedad.vista.componente" [[com\gemelosgravedad\vista\componente\package-summary.html]]
+	class "com.gemelosgravedad.modelo.interfaces" [[com\gemelosgravedad\modelo\interfaces\package-summary.html]]
 
 	<style>
 		footer {
@@ -46,5 +46,5 @@
 		}
 	</style>
 	footer \n[[https://github.com/talsma-ict/umldoclet UMLDoclet 2.3.4]]
-	' Generated 2026-11-30T19:03:13.648614800-05:00[America/Bogota]
+	' Generated 2026-11-30T19:11:31.627020100-05:00[America/Bogota]
 @enduml
