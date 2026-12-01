@@ -90,8 +90,19 @@ src/com/gemelosgravedad/
 
 ---
 
+## Documentación
+
+La carpeta `javadoc/` contiene la documentación HTML y los diagramas UML generados con **UMLDoclet 2.3.4**. Para regenerarla desde el código fuente:
+
+```bash
+javadoc -quiet -encoding UTF-8 -sourcepath src -subpackages com.gemelosgravedad -d javadoc -docletpath ruta/al/umldoclet-2.3.4-full.jar -doclet nl.talsmasoftware.umldoclet.UMLDoclet --create-puml-files
+```
+
+---
+
 ## Autor y créditos
 
 - **Autor:** Sergio Andrés Naranjo Benavides (`seranbena`) — Universidad Autónoma de Manizales (UAM).
 - **Herramientas externas y de IA citadas:**
   - **Google Gemini / Antigravity:** asistencia en refactorización MVC y revisión de concurrencia.
+  - **UMLDoclet (2.3.4):** generación de documentación Javadoc y diagramas de dependencias en `javadoc/`.

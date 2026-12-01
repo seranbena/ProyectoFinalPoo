@@ -1,8 +1,8 @@
 ### Proyecto ###
 out/
-javadoc/
 *.class
 data/historial.txt
+.gitignore
 
 ### IntelliJ IDEA ###
 .idea/
