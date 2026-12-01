@@ -13,7 +13,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
 
-// Lee y guarda el historial de partidas.
 public final class ControladorPuntajes {
 
     private static final Path ARCHIVO = Path.of("data", "historial.txt");

@@ -10,7 +10,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.List;
 
-// Conecta el teclado, los hilos y el estado de la partida.
 public final class ControladorJuego implements KeyListener {
 
     private final PanelJuego panel;

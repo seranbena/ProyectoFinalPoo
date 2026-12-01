@@ -7,7 +7,6 @@ import com.gemelosgravedad.vista.pantalla.*;
 import javax.swing.*;
 import java.awt.*;
 
-// Ventana única que cambia entre las pantallas del juego.
 public final class VentanaPrincipal extends JFrame {
 
     private static final long serialVersionUID = 1L;

@@ -11,7 +11,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-// Estado completo de una partida y reglas principales.
 public class EstadoJuego {
 
     public static final int ANCHO = 1000;
