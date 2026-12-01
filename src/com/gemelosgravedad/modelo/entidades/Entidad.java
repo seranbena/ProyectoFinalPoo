@@ -5,7 +5,6 @@ import com.gemelosgravedad.modelo.interfaces.Dibujable;
 
 import java.awt.*;
 
-// Base de las entidades que se actualizan y se dibujan.
 public abstract class Entidad implements Actualizable, Dibujable {
 
     private static final int FOTOGRAMAS_POR_CUADRO = 8;

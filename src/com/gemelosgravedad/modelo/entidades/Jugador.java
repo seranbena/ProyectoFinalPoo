@@ -6,7 +6,6 @@ import com.gemelosgravedad.recursos.GestorRecursos;
 import java.awt.*;
 import java.util.List;
 
-// Gemelo controlado por el jugador.
 public final class Jugador extends Entidad {
 
     public static final int ANCHO_NORMAL = 54;

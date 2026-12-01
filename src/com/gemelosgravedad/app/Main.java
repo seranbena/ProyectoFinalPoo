@@ -5,7 +5,6 @@ import com.gemelosgravedad.recursos.GestorSonidos;
 
 import javax.swing.*;
 
-// Punto de entrada de la aplicación.
 public final class Main {
 
     private Main() {

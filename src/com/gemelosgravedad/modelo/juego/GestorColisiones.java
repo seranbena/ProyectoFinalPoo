@@ -5,7 +5,6 @@ import com.gemelosgravedad.modelo.entidades.*;
 
 import java.util.List;
 
-// Resuelve los choques entre los gemelos y las entidades.
 public class GestorColisiones {
 
     private static final int PUNTOS_ENEMIGO_TURBO = 50;

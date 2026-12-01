@@ -1,6 +1,5 @@
 package com.gemelosgravedad.modelo.datos;
 
-// Resultado de una partida que se guarda en el historial.
 public final class Puntaje {
 
     public static final int NOMBRE_MAXIMO = 20;

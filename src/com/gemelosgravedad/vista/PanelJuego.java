@@ -15,7 +15,6 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.List;
 
-// Panel que dibuja la partida y recibe el teclado.
 public final class PanelJuego extends JPanel {
 
     private static final long serialVersionUID = 1L;

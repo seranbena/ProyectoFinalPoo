@@ -1,6 +1,5 @@
 package com.gemelosgravedad.modelo.datos;
 
-// Bloque del escenario que sostiene a los gemelos.
 public final class Plataforma {
 
     private static final int MARGEN_APOYO = 6;
