@@ -6,15 +6,6 @@ import com.gemelosgravedad.vista.componente.EstiloVisual;
 import java.awt.*;
 import java.awt.geom.AffineTransform;
 
-/**
- * Dibuja el escenario industrial: arena plana, rejilla, railes y franjas de
- * peligro.
- *
- * <p>Es una utilidad sin estado. El unico dato variable es el contador de
- * pasos, que anima las marcas rojas de la linea central.</p>
- *
- * @see EstadoJuego
- */
 public final class DibujoFondo {
 
     private static final Color ARENA = new Color(24, 24, 24);
@@ -43,12 +34,6 @@ public final class DibujoFondo {
     private DibujoFondo() {
     }
 
-    /**
-     * Pinta el fondo completo de la partida.
-     *
-     * @param g    contexto grafico
-     * @param tick contador de pasos usado por las animaciones
-     */
     public static void dibujar(Graphics2D g, int tick) {
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
                 RenderingHints.VALUE_ANTIALIAS_OFF);
@@ -66,12 +51,6 @@ public final class DibujoFondo {
         dibujarRailes(g);
     }
 
-    /**
-     * Dibuja la rejilla tecnica y las marcas rojas que descienden.
-     *
-     * @param g    contexto grafico
-     * @param tick contador de pasos
-     */
     private static void dibujarRejilla(Graphics2D g, int tick) {
         int techo = EstadoJuego.TECHO;
         int piso = EstadoJuego.PISO;
@@ -115,11 +94,6 @@ public final class DibujoFondo {
         }
     }
 
-    /**
-     * Dibuja la marca de agua y la leyenda vertical del sector.
-     *
-     * @param g contexto grafico
-     */
     private static void dibujarMarca(Graphics2D g) {
         g.setFont(EstiloVisual.titulo(ALTO_MARCA_GD));
         g.setColor(MARCA);
@@ -134,11 +108,6 @@ public final class DibujoFondo {
         g.setTransform(original);
     }
 
-    /**
-     * Dibuja la banda superior, la inferior y sus franjas de peligro.
-     *
-     * @param g contexto grafico
-     */
     private static void dibujarBandas(Graphics2D g) {
         g.setColor(EstiloVisual.NEGRO);
         g.fillRect(0, 0, EstadoJuego.ANCHO, EstadoJuego.TECHO);
@@ -161,11 +130,6 @@ public final class DibujoFondo {
         }
     }
 
-    /**
-     * Dibuja los railes laterales y sus marcas de color.
-     *
-     * @param g contexto grafico
-     */
     private static void dibujarRailes(Graphics2D g) {
         g.setColor(EstiloVisual.NEGRO);
         g.fillRect(0, 0, 7, EstadoJuego.ALTO);

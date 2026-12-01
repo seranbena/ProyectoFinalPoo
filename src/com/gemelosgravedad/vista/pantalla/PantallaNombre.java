@@ -9,19 +9,9 @@ import javax.swing.*;
 import javax.swing.border.LineBorder;
 import java.awt.*;
 import java.awt.event.ActionListener;
-import java.io.Serial;
 
-/**
- * Pide el nombre del jugador o de los dos jugadores antes de comenzar.
- *
- * <p>La validacion definitiva la hace el controlador de navegacion; esta
- * pantalla solo recoge los textos y muestra el mensaje de error que recibe.
- * En el modo cooperativo se muestran dos campos y el resultado se guarda como
- * un unico nombre de equipo.</p>
- */
 public final class PantallaNombre extends PantallaBase {
 
-    @Serial
     private static final long serialVersionUID = 1L;
 
     private static final int ALTO_PANEL = 350;
@@ -32,59 +22,26 @@ public final class PantallaNombre extends PantallaBase {
     private static final int ANCHO_BOTON = 226;
     private static final int ALTO_BOTON = 50;
 
-    /**
-     * Campo donde se escribe el nombre del jugador 1.
-     */
     private final JTextField campoNombre;
 
-    /**
-     * Campo donde se escribe el nombre del jugador 2.
-     */
     private final JTextField campoNombre2;
 
-    /**
-     * Etiqueta que muestra los errores de validacion.
-     */
     private final JLabel etiquetaError;
 
-    /**
-     * Boton que comienza la partida.
-     */
     private final BotonEstilo botonJugar;
 
-    /**
-     * Boton que vuelve al menu principal.
-     */
     private final BotonEstilo botonVolver;
 
-    /**
-     * Bloque del segundo jugador, visible solo en el modo cooperativo.
-     */
     private JPanel bloqueJugador2;
 
-    /**
-     * Cabecera de la tarjeta, que cambia entre jugador y jugadores.
-     */
     private JLabel cabeceraFormulario;
 
-    /**
-     * Pista de longitud del primer nombre.
-     */
     private JLabel pista;
 
-    /**
-     * Tarjeta del formulario, cuyo alto cambia segun el modo.
-     */
     private PanelTarjeta formulario;
 
-    /**
-     * Indica si se estan pidiendo dos nombres.
-     */
     private boolean dosJugadores;
 
-    /**
-     * Crea la pantalla de identificacion y su formulario.
-     */
     public PantallaNombre() {
         super();
         campoNombre = new JTextField();
@@ -99,11 +56,6 @@ public final class PantallaNombre extends PantallaBase {
         configurarModo(false);
     }
 
-    /**
-     * Crea el contenido central con el formulario.
-     *
-     * @return contenedor central
-     */
     private JPanel crearCentro() {
         JPanel centro = new JPanel(new GridBagLayout());
         centro.setOpaque(false);
@@ -118,11 +70,6 @@ public final class PantallaNombre extends PantallaBase {
         return centro;
     }
 
-    /**
-     * Crea el formulario con los campos de nombre y los botones.
-     *
-     * @return tarjeta del formulario
-     */
     private JPanel crearFormulario() {
         formulario = new PanelTarjeta(EstiloVisual.BLANCO,
                 EstiloVisual.NEGRO);
@@ -194,12 +141,6 @@ public final class PantallaNombre extends PantallaBase {
         return formulario;
     }
 
-    /**
-     * Crea una etiqueta pequena de campo.
-     *
-     * @param texto contenido de la etiqueta
-     * @return etiqueta configurada
-     */
     private JLabel crearEtiqueta(String texto) {
         JLabel etiqueta = new JLabel(texto);
         etiqueta.setFont(EstiloVisual.mono(11));
@@ -208,11 +149,6 @@ public final class PantallaNombre extends PantallaBase {
         return etiqueta;
     }
 
-    /**
-     * Aplica el estilo comun a un campo de nombre.
-     *
-     * @param campo campo que se quiere configurar
-     */
     private void configurarCampo(JTextField campo) {
         campo.setFont(EstiloVisual.mono(23));
         campo.setForeground(EstiloVisual.NEGRO);
@@ -226,11 +162,6 @@ public final class PantallaNombre extends PantallaBase {
         campo.setAlignmentX(Component.LEFT_ALIGNMENT);
     }
 
-    /**
-     * Aplica el estilo comun a una pista de longitud.
-     *
-     * @param etiqueta pista que se quiere configurar
-     */
     private void configurarPista(JLabel etiqueta) {
         etiqueta.setFont(EstiloVisual.monoNormal(11));
         etiqueta.setForeground(EstiloVisual.GRIS);
@@ -238,11 +169,6 @@ public final class PantallaNombre extends PantallaBase {
         etiqueta.setMaximumSize(new Dimension(Integer.MAX_VALUE, 17));
     }
 
-    /**
-     * Ajusta la visibilidad del segundo campo y el tamano de la tarjeta.
-     *
-     * @param dosJugadores {@code true} para pedir dos nombres
-     */
     private void configurarModo(boolean dosJugadores) {
         this.dosJugadores = dosJugadores;
         bloqueJugador2.setVisible(dosJugadores);
@@ -256,11 +182,6 @@ public final class PantallaNombre extends PantallaBase {
         repaint();
     }
 
-    /**
-     * Limpia el formulario y lo prepara para el modo indicado.
-     *
-     * @param dosJugadores {@code true} para mostrar los dos campos
-     */
     public void preparar(boolean dosJugadores) {
         campoNombre.setText("");
         campoNombre2.setText("");
@@ -269,29 +190,14 @@ public final class PantallaNombre extends PantallaBase {
         SwingUtilities.invokeLater(campoNombre::requestFocusInWindow);
     }
 
-    /**
-     * Devuelve el texto introducido por el jugador 1.
-     *
-     * @return nombre sin recortar
-     */
     public String getNombre() {
         return campoNombre.getText();
     }
 
-    /**
-     * Devuelve el texto introducido por el jugador 2.
-     *
-     * @return nombre sin recortar, o una cadena vacia en el modo de un jugador
-     */
     public String getNombre2() {
         return campoNombre2.getText();
     }
 
-    /**
-     * Muestra un mensaje de error bajo los campos y devuelve el foco.
-     *
-     * @param mensaje texto del error
-     */
     public void mostrarError(String mensaje) {
         etiquetaError.setText(mensaje);
         JTextField destino = campoNombre.getText().isBlank()
@@ -301,20 +207,10 @@ public final class PantallaNombre extends PantallaBase {
         destino.requestFocusInWindow();
     }
 
-    /**
-     * Registra el oyente del boton Comenzar.
-     *
-     * @param oyente accion que se ejecuta al pulsar
-     */
     public void alJugar(ActionListener oyente) {
         botonJugar.addActionListener(oyente);
     }
 
-    /**
-     * Registra el oyente del boton Volver.
-     *
-     * @param oyente accion que se ejecuta al pulsar
-     */
     public void alVolver(ActionListener oyente) {
         botonVolver.addActionListener(oyente);
     }

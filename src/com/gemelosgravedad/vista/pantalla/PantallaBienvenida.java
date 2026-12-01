@@ -6,17 +6,9 @@ import com.gemelosgravedad.vista.componente.*;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
-import java.io.Serial;
 
-/**
- * Pantalla de bienvenida: cartel negro y menu de cuatro acciones.
- *
- * <p>El cartel resume la propuesta del juego y el menu da acceso a la partida,
- * las instrucciones, los records y la salida.</p>
- */
 public final class PantallaBienvenida extends PantallaBase {
 
-    @Serial
     private static final long serialVersionUID = 1L;
 
     private static final String RUTA_LOGO = "imagenes/logo_uam.png";
@@ -30,29 +22,14 @@ public final class PantallaBienvenida extends PantallaBase {
     private static final int ALTO_LOGO = 34;
     private static final int ANCHO_LOGO_MAXIMO = 140;
 
-    /**
-     * Boton que inicia el flujo de nueva partida.
-     */
     private final BotonEstilo botonJugar;
 
-    /**
-     * Boton que abre el manual de operaciones.
-     */
     private final BotonEstilo botonInstrucciones;
 
-    /**
-     * Boton que abre la tabla de records.
-     */
     private final BotonEstilo botonTop3;
 
-    /**
-     * Boton que cierra la aplicacion.
-     */
     private final BotonEstilo botonSalir;
 
-    /**
-     * Crea la pantalla de bienvenida y sus cuatro acciones.
-     */
     public PantallaBienvenida() {
         super();
         botonJugar = new BotonEstilo("JUGAR", EstiloVisual.NEGRO,
@@ -67,11 +44,6 @@ public final class PantallaBienvenida extends PantallaBase {
                 "1 o 2 jugadores · Teclado o mando");
     }
 
-    /**
-     * Crea el cartel y el menu.
-     *
-     * @return contenedor central
-     */
     private JPanel crearCentro() {
         JPanel centro = new JPanel(new GridBagLayout());
         centro.setOpaque(false);
@@ -92,11 +64,6 @@ public final class PantallaBienvenida extends PantallaBase {
         return centro;
     }
 
-    /**
-     * Crea el cartel con el titulo y la leyenda.
-     *
-     * @return cartel de bienvenida
-     */
     private JPanel crearPoster() {
         JPanel poster = crearMarcoPoster();
 
@@ -149,11 +116,6 @@ public final class PantallaBienvenida extends PantallaBase {
         return poster;
     }
 
-    /**
-     * Crea el panel base del cartel con esquinas redondeadas sin sombra.
-     *
-     * @return panel del cartel sin contenido
-     */
     private JPanel crearMarcoPoster() {
         JPanel poster = new JPanel() {
             @Override
@@ -176,14 +138,6 @@ public final class PantallaBienvenida extends PantallaBase {
         return poster;
     }
 
-    /**
-     * Carga el logo de la UAM desde {@code resources}.
-     *
-     * <p>Si la imagen no existe, se muestra un chip con las siglas para no
-     * dejar el hueco vacio.</p>
-     *
-     * @return etiqueta con el logo o chip de respaldo
-     */
     private JComponent crearLogo() {
         Image imagen = GestorRecursos.cargarImagen(RUTA_LOGO);
         if (imagen == null) {
@@ -212,21 +166,10 @@ public final class PantallaBienvenida extends PantallaBase {
         return logo;
     }
 
-    /**
-     * Crea el chip de respaldo cuando el logo no esta disponible.
-     *
-     * @return etiqueta con las siglas de la universidad
-     */
     private JComponent chipUam() {
         return BarraNavegacion.chip("UAM", EstiloVisual.PAPEL, EstiloVisual.NEGRO);
     }
 
-    /**
-     * Crea un punto circular de color para la leyenda.
-     *
-     * @param color color del indicador
-     * @return panel indicador
-     */
     private JPanel crearCuadrado(Color color) {
         JPanel punto = new JPanel() {
             @Override
@@ -249,12 +192,6 @@ public final class PantallaBienvenida extends PantallaBase {
         return punto;
     }
 
-    /**
-     * Crea una etiqueta pequena para la leyenda.
-     *
-     * @param texto contenido de la etiqueta
-     * @return etiqueta configurada
-     */
     private JLabel crearMini(String texto) {
         JLabel mini = new JLabel(texto);
         mini.setFont(EstiloVisual.cuerpo(12));
@@ -262,11 +199,6 @@ public final class PantallaBienvenida extends PantallaBase {
         return mini;
     }
 
-    /**
-     * Crea el menu de acciones.
-     *
-     * @return panel del menu
-     */
     private JPanel crearMenu() {
         JPanel menu = new JPanel();
         menu.setOpaque(false);
@@ -284,38 +216,18 @@ public final class PantallaBienvenida extends PantallaBase {
         return menu;
     }
 
-    /**
-     * Registra el oyente del boton Jugar.
-     *
-     * @param oyente accion que se ejecuta al pulsar
-     */
     public void alJugar(ActionListener oyente) {
         botonJugar.addActionListener(oyente);
     }
 
-    /**
-     * Registra el oyente del boton Instrucciones.
-     *
-     * @param oyente accion que se ejecuta al pulsar
-     */
     public void alInstrucciones(ActionListener oyente) {
         botonInstrucciones.addActionListener(oyente);
     }
 
-    /**
-     * Registra el oyente del boton Top 3.
-     *
-     * @param oyente accion que se ejecuta al pulsar
-     */
     public void alTop3(ActionListener oyente) {
         botonTop3.addActionListener(oyente);
     }
 
-    /**
-     * Registra el oyente del boton Salir.
-     *
-     * @param oyente accion que se ejecuta al pulsar
-     */
     public void alSalir(ActionListener oyente) {
         botonSalir.addActionListener(oyente);
     }

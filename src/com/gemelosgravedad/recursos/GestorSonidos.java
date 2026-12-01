@@ -4,49 +4,20 @@ import javax.sound.sampled.*;
 import java.io.IOException;
 import java.net.URL;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
-/**
- * Carga los archivos {@code .wav} al iniciar y los reproduce con
- * {@code javax.sound.sampled}.
- *
- * <p>Si un archivo falta o el sistema de audio no esta disponible, el sonido se
- * ignora y el juego continua. Las claves publicas se comparten con
- * {@link com.gemelosgravedad.modelo.datos.Efecto} para no duplicar literales.</p>
- *
- * @see LocalizadorRecursos
- */
 public final class GestorSonidos {
 
-    /**
-     * Clave del sonido que se reproduce al saltar.
-     */
     public static final String SALTO = "salto";
 
-    /**
-     * Clave del sonido que se reproduce al recoger un cristal.
-     */
     public static final String CRISTAL = "cristal";
 
-    /**
-     * Clave del sonido que se reproduce al recibir un golpe.
-     */
     public static final String GOLPE = "golpe";
 
-    /**
-     * Clave del sonido que se reproduce al terminar la partida.
-     */
     public static final String GAME_OVER = "gameover";
 
-    /**
-     * Clave del sonido que se reproduce al recoger un power-up.
-     */
     public static final String POWER_UP = "powerup";
 
-    private static final Logger REGISTRO = Logger.getLogger(GestorSonidos.class.getName());
     private static final String CARPETA_SONIDOS = "sonidos/";
     private static final String EXTENSION = ".wav";
     private static final String MUSICA = "musica";
@@ -57,23 +28,18 @@ public final class GestorSonidos {
     private GestorSonidos() {
     }
 
-    /**
-     * Carga todos los efectos y la musica de fondo.
-     */
     public static void cargarTodos() {
-        List.of(SALTO, CRISTAL, GOLPE, GAME_OVER, POWER_UP)
-                .forEach(GestorSonidos::cargar);
+        cargar(SALTO);
+        cargar(CRISTAL);
+        cargar(GOLPE);
+        cargar(GAME_OVER);
+        cargar(POWER_UP);
         musica = cargarClip(CARPETA_SONIDOS + MUSICA + EXTENSION);
         if (musica != null) {
             ajustarVolumen(musica, VOLUMEN_MUSICA);
         }
     }
 
-    /**
-     * Carga un efecto y lo registra con su clave.
-     *
-     * @param clave clave con la que se reproducira el sonido
-     */
     private static void cargar(String clave) {
         Clip clip = cargarClip(CARPETA_SONIDOS + clave + EXTENSION);
         if (clip != null) {
@@ -81,12 +47,6 @@ public final class GestorSonidos {
         }
     }
 
-    /**
-     * Abre un archivo de audio como clip reproducible.
-     *
-     * @param ruta ruta relativa dentro de {@code resources}
-     * @return clip abierto o {@code null} si no se pudo cargar
-     */
     private static Clip cargarClip(String ruta) {
         URL url = LocalizadorRecursos.localizar(ruta);
         if (url == null) {
@@ -102,16 +62,11 @@ public final class GestorSonidos {
             if (clip != null) {
                 clip.close();
             }
-            REGISTRO.log(Level.FINE, "Sonido no disponible: " + ruta, e);
+            System.err.println("Sonido no disponible: " + ruta);
             return null;
         }
     }
 
-    /**
-     * Reproduce un efecto desde el principio.
-     *
-     * @param clave clave del sonido que se quiere reproducir
-     */
     public static synchronized void reproducir(String clave) {
         Clip clip = SONIDOS.get(clave);
         if (clip == null) {
@@ -124,9 +79,6 @@ public final class GestorSonidos {
         clip.start();
     }
 
-    /**
-     * Inicia la musica de fondo en bucle si aun no esta sonando.
-     */
     public static synchronized void reproducirMusica() {
         if (musica == null || musica.isRunning()) {
             return;
@@ -135,25 +87,17 @@ public final class GestorSonidos {
         musica.loop(Clip.LOOP_CONTINUOUSLY);
     }
 
-    /**
-     * Detiene la musica de fondo.
-     */
     public static synchronized void detenerMusica() {
         if (musica != null && musica.isRunning()) {
             musica.stop();
         }
     }
 
-    /**
-     * Ajusta el volumen de un clip si el sistema lo permite.
-     *
-     * @param clip    clip que se quiere ajustar
-     * @param volumen volumen lineal entre cero y uno
-     */
     private static void ajustarVolumen(Clip clip, float volumen) {
         try {
-            if (clip.getControl(FloatControl.Type.MASTER_GAIN)
-                    instanceof FloatControl ganancia) {
+            Control control = clip.getControl(FloatControl.Type.MASTER_GAIN);
+            if (control instanceof FloatControl) {
+                FloatControl ganancia = (FloatControl) control;
                 float decibelios = (float) (20.0 * Math.log10(volumen));
                 ganancia.setValue(decibelios);
             }

@@ -7,19 +7,10 @@ import com.gemelosgravedad.vista.componente.*;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
-import java.io.Serial;
 import java.util.List;
 
-/**
- * Tabla de records con los mejores puntajes del historial.
- *
- * <p>La lista se recibe ya ordenada desde {@link RegistroPartida}; la pantalla
- * solo se encarga de pintarla y de mostrar un estado vacio cuando todavia no
- * hay partidas guardadas.</p>
- */
 public final class PantallaTop3 extends PantallaBase {
 
-    @Serial
     private static final long serialVersionUID = 1L;
 
     private static final int ANCHO_BOTON = 230;
@@ -29,19 +20,10 @@ public final class PantallaTop3 extends PantallaBase {
     private static final int ALTO_RANGO = 46;
     private static final Color TERCER_PUESTO = new Color(238, 222, 205);
 
-    /**
-     * Panel que contiene las filas generadas en cada consulta.
-     */
     private final JPanel filas;
 
-    /**
-     * Boton que vuelve al menu principal.
-     */
     private final BotonEstilo botonVolver;
 
-    /**
-     * Crea la tabla de records y su boton de vuelta.
-     */
     public PantallaTop3() {
         super();
         filas = new JPanel();
@@ -51,11 +33,6 @@ public final class PantallaTop3 extends PantallaBase {
                 "", "");
     }
 
-    /**
-     * Crea el contenido central con la tabla y las acciones.
-     *
-     * @return contenedor central
-     */
     private JPanel crearCentro() {
         JPanel principal = new JPanel(new BorderLayout());
         principal.setOpaque(false);
@@ -87,11 +64,6 @@ public final class PantallaTop3 extends PantallaBase {
         return principal;
     }
 
-    /**
-     * Reemplaza el contenido de la tabla por la lista indicada.
-     *
-     * @param lista resultados que se quieren mostrar; puede ser nula o vacia
-     */
     public void mostrarTop(List<Puntaje> lista) {
         filas.removeAll();
         agregarCabecera();
@@ -112,9 +84,6 @@ public final class PantallaTop3 extends PantallaBase {
         filas.repaint();
     }
 
-    /**
-     * Pinta el estado vacio cuando no hay partidas guardadas.
-     */
     private void mostrarVacio() {
         filas.add(Box.createVerticalGlue());
 
@@ -133,9 +102,6 @@ public final class PantallaTop3 extends PantallaBase {
         filas.add(Box.createVerticalGlue());
     }
 
-    /**
-     * Agrega la fila de titulos de columna.
-     */
     private void agregarCabecera() {
         JPanel cabecera = new JPanel(new BorderLayout(12, 0));
         cabecera.setOpaque(false);
@@ -157,16 +123,9 @@ public final class PantallaTop3 extends PantallaBase {
         filas.add(cabecera);
     }
 
-    /**
-     * Crea la fila de un resultado.
-     *
-     * @param puesto  posicion en la tabla, empezando en uno
-     * @param puntaje resultado que se muestra
-     * @return tarjeta de la fila
-     */
     private JPanel crearFila(int puesto, Puntaje puntaje) {
         EstiloPuesto estilo = estiloPuesto(puesto);
-        PanelTarjeta fila = new PanelTarjeta(estilo.relleno(), estilo.acento());
+        PanelTarjeta fila = new PanelTarjeta(estilo.getRelleno(), estilo.getAcento());
         fila.setLayout(new BorderLayout(14, 0));
         fila.setBorder(BorderFactory.createEmptyBorder(6, 22, 6, 18));
         fila.setMaximumSize(new Dimension(Integer.MAX_VALUE, 78));
@@ -174,14 +133,14 @@ public final class PantallaTop3 extends PantallaBase {
         JLabel rango = new JLabel(String.valueOf(puesto), SwingConstants.CENTER);
         rango.setOpaque(true);
         rango.setBackground(EstiloVisual.NEGRO);
-        rango.setForeground(estilo.relleno());
+        rango.setForeground(estilo.getRelleno());
         rango.setFont(EstiloVisual.titulo(24));
         rango.setPreferredSize(new Dimension(ANCHO_RANGO, ALTO_RANGO));
         rango.setMinimumSize(new Dimension(ANCHO_RANGO, ALTO_RANGO));
         rango.setMaximumSize(new Dimension(ANCHO_RANGO, ALTO_RANGO));
         fila.add(rango, BorderLayout.WEST);
 
-        JLabel nombre = new JLabel(puntaje.nombre());
+        JLabel nombre = new JLabel(puntaje.getNombre());
         nombre.setFont(EstiloVisual.mono(18));
         nombre.setForeground(EstiloVisual.NEGRO);
         fila.add(nombre, BorderLayout.CENTER);
@@ -192,7 +151,7 @@ public final class PantallaTop3 extends PantallaBase {
         datos.setPreferredSize(new Dimension(ANCHO_DATOS, 52));
         datos.setMaximumSize(new Dimension(ANCHO_DATOS, 52));
 
-        JLabel puntos = new JLabel(puntaje.puntos() + " PTS",
+        JLabel puntos = new JLabel(puntaje.getPuntos() + " PTS",
                 SwingConstants.RIGHT);
         puntos.setFont(EstiloVisual.titulo(20));
         puntos.setForeground(EstiloVisual.NEGRO);
@@ -215,35 +174,38 @@ public final class PantallaTop3 extends PantallaBase {
         return fila;
     }
 
-    /**
-     * Devuelve los colores de una fila segun el puesto.
-     *
-     * @param puesto posicion en la tabla, empezando en uno
-     * @return colores de relleno y acento
-     */
     private static EstiloPuesto estiloPuesto(int puesto) {
-        return switch (puesto) {
-            case 1 -> new EstiloPuesto(EstiloVisual.PAPEL, EstiloVisual.NEGRO);
-            case 2 -> new EstiloPuesto(EstiloVisual.BLANCO, EstiloVisual.GRIS);
-            case 3 -> new EstiloPuesto(EstiloVisual.BLANCO, EstiloVisual.GRIS_CLARO);
-            default -> new EstiloPuesto(EstiloVisual.BLANCO, EstiloVisual.BORDE);
-        };
+        switch (puesto) {
+            case 1:
+                return new EstiloPuesto(EstiloVisual.PAPEL, EstiloVisual.NEGRO);
+            case 2:
+                return new EstiloPuesto(EstiloVisual.BLANCO, EstiloVisual.GRIS);
+            case 3:
+                return new EstiloPuesto(EstiloVisual.BLANCO, EstiloVisual.GRIS_CLARO);
+            default:
+                return new EstiloPuesto(EstiloVisual.BLANCO, EstiloVisual.BORDE);
+        }
     }
 
-    /**
-     * Colores de una fila del Top 3.
-     *
-     * @param relleno color de fondo
-     * @param acento  color de la barra lateral
-     */
-    private record EstiloPuesto(Color relleno, Color acento) {
+    private static final class EstiloPuesto {
+
+        private final Color relleno;
+        private final Color acento;
+
+        private EstiloPuesto(Color relleno, Color acento) {
+            this.relleno = relleno;
+            this.acento = acento;
+        }
+
+        private Color getRelleno() {
+            return relleno;
+        }
+
+        private Color getAcento() {
+            return acento;
+        }
     }
 
-    /**
-     * Registra el oyente del boton Volver.
-     *
-     * @param oyente accion que se ejecuta al pulsar
-     */
     public void alVolver(ActionListener oyente) {
         botonVolver.addActionListener(oyente);
     }

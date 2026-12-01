@@ -6,16 +6,6 @@ import com.gemelosgravedad.modelo.juego.EstadoJuego;
 
 import java.util.random.RandomGenerator;
 
-/**
- * Hilo productor que crea enemigos, cristales, orbes y power-ups.
- *
- * <p>Los objetos se dejan en la lista sincronizada del {@link EstadoJuego}; el
- * hilo nunca modifica las listas que usa la vista. La frecuencia de aparicion
- * disminuye con el tiempo de partida para aumentar la dificultad.</p>
- *
- * @see EstadoJuego
- * @see TipoPowerUp
- */
 public final class HiloGenerador implements Runnable {
 
     private static final int ESPERA_BASE_MS = 1450;
@@ -46,18 +36,10 @@ public final class HiloGenerador implements Runnable {
     private volatile boolean activo = true;
     private volatile boolean pausado;
 
-    /**
-     * Crea el generador de objetos de una partida.
-     *
-     * @param estado partida en la que se insertan los objetos
-     */
     public HiloGenerador(EstadoJuego estado) {
         this.estado = estado;
     }
 
-    /**
-     * Genera objetos hasta que se detiene el hilo o la partida termina.
-     */
     @Override
     public void run() {
         while (activo) {
@@ -75,19 +57,11 @@ public final class HiloGenerador implements Runnable {
         }
     }
 
-    /**
-     * Calcula la espera entre dos objetos segun el tiempo de partida.
-     *
-     * @return milisegundos de espera
-     */
     private int calcularEspera() {
         int espera = ESPERA_BASE_MS - estado.getMarcador().getSegundos() * REDUCCION_ESPERA_MS;
         return Math.max(espera, ESPERA_MINIMA_MS);
     }
 
-    /**
-     * Elige que tipo de objeto se genera en este ciclo.
-     */
     private void generar() {
         int dado = azar.nextInt(100);
         if (dado < PROBABILIDAD_ENEMIGO) {
@@ -101,9 +75,6 @@ public final class HiloGenerador implements Runnable {
         }
     }
 
-    /**
-     * Genera un enemigo caminante, de techo o volador.
-     */
     private void generarEnemigo() {
         int tipo = azar.nextInt(100);
         double velocidad = estado.getVelocidadBase() + azar.nextDouble() * VARIACION_VELOCIDAD;
@@ -123,9 +94,6 @@ public final class HiloGenerador implements Runnable {
         }
     }
 
-    /**
-     * Genera un cristal en el carril del piso o del techo.
-     */
     private void generarCristal() {
         int y = azar.nextBoolean()
                 ? EstadoJuego.PISO - CRISTAL_DESDE_PISO
@@ -135,9 +103,6 @@ public final class HiloGenerador implements Runnable {
                 estado.getVelocidadBase() - AJUSTE_VELOCIDAD_CRISTAL));
     }
 
-    /**
-     * Genera un power-up de escudo o de turbo.
-     */
     private void generarPowerUp() {
         TipoPowerUp tipo = azar.nextBoolean() ? TipoPowerUp.ESCUDO : TipoPowerUp.TURBO;
         int y = azar.nextBoolean()
@@ -148,9 +113,6 @@ public final class HiloGenerador implements Runnable {
                 estado.getVelocidadBase() * FACTOR_VELOCIDAD_POWER_UP));
     }
 
-    /**
-     * Genera un orbe de cambio en la zona central del escenario.
-     */
     private void generarOrbe() {
         int y = ORBE_Y_MINIMA + azar.nextInt(ORBE_RANGO_VERTICAL);
         estado.agregarPendiente(new OrbeCambio(
@@ -158,18 +120,10 @@ public final class HiloGenerador implements Runnable {
                 estado.getVelocidadBase() * FACTOR_VELOCIDAD_ORBE));
     }
 
-    /**
-     * Pausa o reanuda la generacion de objetos.
-     *
-     * @param pausado {@code true} para detener temporalmente la generacion
-     */
     public void setPausado(boolean pausado) {
         this.pausado = pausado;
     }
 
-    /**
-     * Pide al hilo que termine.
-     */
     public void detener() {
         activo = false;
     }

@@ -1,25 +1,11 @@
 package com.gemelosgravedad.modelo.entidades;
 
-import com.gemelosgravedad.modelo.juego.GestorColisiones;
 import com.gemelosgravedad.recursos.GestorRecursos;
 
 import java.awt.*;
 
-/**
- * Cristal coleccionable que suma puntos al jugador.
- *
- * <p>Avanza de derecha a izquierda y desaparece al salir de la pantalla. Su
- * valor esta centralizado en {@link #VALOR} para que puntuacion y textos de la
- * interfaz usen la misma cifra.</p>
- *
- * @see EntidadDesplazable
- * @see GestorColisiones
- */
 public final class Cristal extends EntidadDesplazable {
 
-    /**
-     * Puntos que otorga cada cristal.
-     */
     public static final int VALOR = 25;
 
     private static final Color BRILLO = new Color(0, 209, 209, 55);
@@ -31,21 +17,11 @@ public final class Cristal extends EntidadDesplazable {
     private static final int FRECUENCIA_BRILLO = 24;
     private static final int DURACION_BRILLO = 12;
 
-    /**
-     * Crea un cristal en la posicion indicada.
-     *
-     * @param x         coordenada horizontal inicial
-     * @param y         coordenada vertical inicial
-     * @param velocidad velocidad de avance horizontal
-     */
     public Cristal(int x, int y, double velocidad) {
         super(x, y, 30, 30, velocidad, 20);
         this.sprites = GestorRecursos.cargarCuadros("sprites/cristal", 2);
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public void dibujar(Graphics2D g) {
         int x = getX();
@@ -80,11 +56,6 @@ public final class Cristal extends EntidadDesplazable {
         g.fillRect(centroX - 4, centroY - 3, 8, 6);
     }
 
-    /**
-     * Devuelve los puntos que otorga el cristal.
-     *
-     * @return valor en puntos
-     */
     public int getValor() {
         return VALOR;
     }

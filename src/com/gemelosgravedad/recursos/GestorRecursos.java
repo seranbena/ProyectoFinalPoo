@@ -5,31 +5,12 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.net.URL;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
-/**
- * Carga las imagenes de {@code resources}.
- *
- * <p>Si un sprite falta o no se puede leer, se devuelve {@code null} y las
- * entidades dibujan su figura geometrica de respaldo. El juego nunca se detiene
- * por un recurso ausente.</p>
- *
- * @see LocalizadorRecursos
- */
 public final class GestorRecursos {
-
-    private static final Logger REGISTRO = Logger.getLogger(GestorRecursos.class.getName());
 
     private GestorRecursos() {
     }
 
-    /**
-     * Carga una imagen individual.
-     *
-     * @param ruta ruta relativa dentro de {@code resources}
-     * @return imagen cargada o {@code null} si no esta disponible
-     */
     public static Image cargarImagen(String ruta) {
         URL url = LocalizadorRecursos.localizar(ruta);
         if (url == null) {
@@ -38,19 +19,11 @@ public final class GestorRecursos {
         try {
             return ImageIO.read(url);
         } catch (IOException e) {
-            REGISTRO.log(Level.WARNING, "No se pudo cargar la imagen: " + ruta, e);
+            System.err.println("No se pudo cargar la imagen: " + ruta);
             return null;
         }
     }
 
-    /**
-     * Carga una animacion formada por {@code prefijo_1.png}, {@code prefijo_2.png}
-     * y asi sucesivamente.
-     *
-     * @param prefijo  ruta base de la animacion
-     * @param cantidad numero de cuadros que se quieren cargar
-     * @return arreglo con los cuadros; las posiciones no disponibles quedan nulas
-     */
     public static Image[] cargarCuadros(String prefijo, int cantidad) {
         Image[] cuadros = new Image[cantidad];
         for (int i = 0; i < cantidad; i++) {
@@ -59,14 +32,6 @@ public final class GestorRecursos {
         return cuadros;
     }
 
-    /**
-     * Copia los sprites pintandolos de otro color sin perder la transparencia.
-     *
-     * @param originales sprites de origen; puede ser {@code null}
-     * @param color      color que se aplica sobre la silueta
-     * @param alfa       opacidad del tinte entre cero y uno
-     * @return nuevos sprites tintados o {@code null} si el origen es nulo
-     */
     public static Image[] tintarCuadros(Image[] originales, Color color, float alfa) {
         if (originales == null) {
             return null;
