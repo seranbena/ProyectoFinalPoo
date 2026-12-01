@@ -16,7 +16,6 @@
 		+setAlineacion(int): void
 		+getPreferredSize(): Dimension
 		+getMaximumSize(): Dimension
-		#paintComponent(Graphics): void
 	}
 
 	abstract class "<size:14>JComponent\n<size:10>javax.swing" as javax.swing.JComponent 
@@ -30,5 +29,5 @@
 		}
 	</style>
 	footer \n[[https://github.com/talsma-ict/umldoclet UMLDoclet 2.3.4]]
-	' Generated 2026-11-30T19:03:13.280485500-05:00[America/Bogota]
+	' Generated 2026-11-30T19:11:30.780119700-05:00[America/Bogota]
 @enduml
